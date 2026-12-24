@@ -3,104 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SENDLINE</title>
-<meta name="description" content="Wingsuit, jet wing and snowboard in the Alps and the Arctic. A game in development.">
-<meta property="og:title" content="SENDLINE"><meta property="og:description" content="Wingsuit, jet wing and snowboard in the Alps and the Arctic."><meta property="og:image" content="https://42connor.github.io/sendline/img/share.jpg">
+<title>SENDLINE: snowboard, wingsuit and jet wing in the Alps and the Arctic</title>
+<meta name="description" content="An open-world mountain sports game: snowboard, wingsuit and jet wing in the Alps and the Arctic, with skis on the way. In development.">
+<meta property="og:title" content="SENDLINE"><meta property="og:description" content="Snowboard, wingsuit and jet wing in the Alps and the Arctic. A game in development."><meta property="og:image" content="https://42connor.github.io/sendline/img/share.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/Sendline-BoldOblique.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fonts/FiraSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="img/poster-hero.webp" as="image" media="(min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" href="img/poster-hero-tall.webp" as="image" media="(max-aspect-ratio:1/1)" fetchpriority="high">
-<link rel="stylesheet" href="site.css">
-<script>document.documentElement.className = 'js'</script>
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header><div class="wrap">
   <a class="logo" href="#top">SENDLINE</a>
-  <nav><a href="#ride">Ride</a><a href="#stills">Stills</a><a href="#skins">Skins</a><a href="#buy">Buy</a></nav>
+  <nav aria-label="Main"><a href="#game">Game</a><a href="#sports">Sports</a><a href="#places">Places</a><a href="#controls">Controls</a><a href="#looks">Looks</a><a href="#faq">Questions</a><a href="credits.html">Credits</a></nav>
   <button id="motion" type="button">Pause video</button>
-  <a class="btn yellow" data-play href="play/">Test play</a>
-</header>
+  <a class="btn yellow small" data-play href="play/">Test play</a>
+</div></header>
 
 <main id="main">
-<section class="shot hero" id="top">
+<section class="hero" id="top">
   <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-hero-tall.webp"><img src="img/poster-hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture><video data-clip="hero" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <h1 aria-label="Sendline"><span>SEND</span><span>LINE</span></h1>
-  <div class="band">
-    <div class="tag"><p>Wingsuit, jet wing and snowboard in the Alps and the Arctic.</p><p class="note" data-status>Still in development. Test play and sales are not open yet.</p></div>
-    <a class="btn yellow big" data-play href="play/">Test play</a>
-    <a class="btn blue big" data-buy href="#buy">Buy <span data-price>$2.99</span></a>
-  </div>
-</section>
-
-<section class="shot wing" id="ride">
-  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-wingsuit-tall.webp"><img src="img/poster-wingsuit.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="wingsuit" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="band">
-    <h2>Wingsuit</h2>
-    <div class="tag"><p>Skim a knife-edge ridge above an Arctic fjord. The closer you fly to the ground, the more you score.</p></div>
-  </div>
-</section>
-
-<section class="shot snow">
-  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-snowboard-tall.webp"><img src="img/poster-snowboard.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="snowboard" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="band">
-    <h2>Snowboard</h2>
-    <div class="tag"><p>Real terrain from Lauterbrunnen, Switzerland. Carve it, spin off it, then jump off a cliff and open the wingsuit.</p></div>
-  </div>
-</section>
-
-<section class="stills" id="stills">
-  <h2>Shot in game</h2>
-  <div class="wall">
-    <button class="full"><img src="img/still-fjord.webp" alt="Snowboarder at the edge of a snow slope, with an Arctic fjord and sharp peaks below" loading="lazy" width="1920" height="1080"></button>
-    <button><img src="img/still-gate.webp" alt="Wingsuit pilot flying through an orange ring above the Arctic coast" loading="lazy" width="1920" height="1080"></button>
-    <button><img src="img/still-powder.webp" alt="Snowboarder throwing up powder, with the Alps along the horizon" loading="lazy" width="1920" height="1080"></button>
-    <button><img src="img/still-bank.webp" alt="Wingsuit pilot turning hard beside an Alpine slope" loading="lazy" width="1920" height="1080"></button>
-    <button><img src="img/still-alps.webp" alt="Wingsuit pilot flying beside a snow-covered Alpine ridge" loading="lazy" width="1920" height="1080"></button>
-  </div>
-</section>
-
-<section class="skins" id="skins">
-  <h2 class="wide">Skin packs</h2>
-  <!-- list.mjs writes this list from shop.json. Do not edit it here. -->
-  <ul class="cards" data-cards>
-    <li style="--back:#07040f;--ink:#ffffff"><a href="store.html#aurora">
-      <img src="shop/aurora-wing.webp" width="1200" height="1200" loading="lazy" alt="AURORA: wingsuit">
-      <h3>AURORA</h3>
-      <p class="what">Black, with contour lines that glow in the dark.</p>
-      <p class="price">US$2.99 <span>Opens soon</span></p>
-    </a></li>
-  </ul>
-  <div class="band">
-    <div class="tag"><p>Paint for your wingsuit, jet wing, snowboard and outfit. Looks only, no advantage.</p><p class="note" data-shut>Not on sale yet.</p></div>
-    <a class="btn blue big" href="store.html">See the packs</a>
-  </div>
-</section>
-
-<section class="buy" id="buy">
-  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-alps-tall.webp"><img src="img/poster-alps.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="alps" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="deal">
-    <h2><span data-price>$2.99</span></h2>
-    <div class="terms">
-      <p class="once">Pay once. No ads. Yours.</p>
-      <ul><li>Both worlds, the Alps and the Arctic</li><li>Free roam, secrets and every unlock you can earn</li><li>Windows download</li></ul>
-      <a class="btn yellow big" data-buy href="#buy">Buy the full game</a>
-      <p class="note" data-buynote>Not on sale yet. The full game is still being finished.</p>
-      <a class="free" data-play href="play/">Or test play it in your browser first</a>
+  <div class="wrap">
+    <h1>Sendline</h1>
+    <p class="lead">Snowboard, wingsuit and jet wing in the Alps and the Arctic.</p>
+    <p class="note" data-status>Still in development. Test play and sales are not open yet.</p>
+    <div class="acts">
+      <a class="btn yellow" data-play href="play/">Test play</a>
+      <a class="btn line" data-buy href="#buy">Buy <span data-price>$2.99</span></a>
+      <a class="btn line" href="#game">About the game</a>
     </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">The game</span>
+        <h2>Drop the summit, fly the wall</h2>
+        <p class="lead" style="margin-top:var(--s5)">SENDLINE is an open-world mountain sports game. You ride a snowboard down real Alpine terrain, jump off the cliff at the end of the run, and open a wingsuit on the way down.</p>
+        <p class="text" style="margin-top:var(--s4)">There are two places to ride, the Alps and an Arctic fjord, and you can change gear at any moment, in the air included. Fly close to the ground and land your tricks to score. Skis are being built and will join the snowboard, the wingsuit and the jet wing.</p>
+      </div>
+      <img class="shot" src="img/title.jpg" width="1600" height="900" loading="lazy" alt="The game’s title screen: a snowboarder rides towards an orange ring, with the Alps behind and the menu at the left">
+    </div>
+    <dl class="facts">
+      <div><dt>Sports</dt><dd>Snowboard, wingsuit, jet wing. Skis coming.</dd></div>
+      <div><dt>Places</dt><dd>The Alps and the Arctic</dd></div>
+      <div><dt>Status</dt><dd>In development, not released</dd></div>
+      <div><dt>Price</dt><dd>US$2.99 once, when it is out</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="sports">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Four sports</span><h2>Ride it or fly it</h2>
+    <p class="text">Three are in the game today. The fourth, skis, is being built and has no picture yet.</p></div>
+    <ul class="grid g4">
+      <li class="card"><img class="shot" src="img/still-powder.webp" width="1920" height="1080" loading="lazy" alt="Snowboarder throwing up powder, with the Alps along the horizon">
+        <div class="in"><h3>Snowboard <span class="tagmark on">In the game</span></h3><p>Carve, spin and grab with either hand. Link tricks into one line and land it clean.</p></div></li>
+      <li class="card"><img class="shot" src="img/still-gate.webp" width="1920" height="1080" loading="lazy" alt="Wingsuit pilot flying through an orange ring above the Arctic coast">
+        <div class="in"><h3>Wingsuit <span class="tagmark on">In the game</span></h3><p>Dive, pull up and skim the ridge. The closer you fly to the ground, the more you score.</p></div></li>
+      <li class="card"><img class="shot" src="img/jet-arctic.jpg" width="1600" height="900" loading="lazy" alt="Jet wing flying up an Arctic fjord towards orange rings, with the game’s speed and fuel display">
+        <div class="in"><h3>Jet wing <span class="tagmark on">In the game</span></h3><p>A rigid wing with engines and a fuel gauge. Point it where you want to go and thread the rings.</p></div></li>
+      <li class="card"><div class="blank"><p>No picture yet.<br>Skis are still being built.</p></div>
+        <div class="in"><h3>Skis <span class="tagmark">Coming</span></h3><p>Skis and poles, with their own grabs and tricks. Not playable yet.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="places">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Two places</span><h2>The Alps and the Arctic</h2></div>
+    <ul class="grid g2">
+      <li class="card place"><img class="shot" src="img/still-alps.webp" width="1920" height="1080" loading="lazy" alt="Wingsuit pilot flying beside a snow-covered Alpine ridge">
+        <div class="in"><p class="sub">Lauterbrunnen · Schilthorn</p><h3>Alps</h3><p>A cliff valley of waterfalls and north faces, in crisp morning light. The ground is built from the Swiss survey’s elevation data of the real valley, changed for the game.</p></div></li>
+      <li class="card place"><img class="shot" src="img/still-fjord.webp" width="1920" height="1080" loading="lazy" alt="Snowboarder at the edge of a snow slope, with an Arctic fjord and sharp peaks below">
+        <div class="in"><p class="sub">Cold-water fjord</p><h3>Arctic</h3><p>White summits over a black fjord, under a low polar sun. This place is invented: it looks like Arctic Norway but copies no real terrain.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">What is in it</span><h2>Built around one line</h2></div>
+    <ul class="grid g3">
+      <li class="feat"><h3>Change gear in the air</h3><p>Hold the gear wheel and pick. Jump off a mountain on a board, open the wingsuit, land on snow again.</p></li>
+      <li class="feat"><h3>Risk pays</h3><p>Flying close to the ground scores more and fills the SEND meter. Spend it on a burst of speed.</p></li>
+      <li class="feat"><h3>Tricks and combos</h3><p>Spins, grabs and cliff drops add up in a combo with a multiplier. Stomp the landing to keep it.</p></li>
+      <li class="feat"><h3>Events, missions, free ride</h3><p>Races through gates and rings with bronze, silver and gold times, missions with a short story, or no goal at all.</p></li>
+      <li class="feat"><h3>Retry in one press</h3><p>One key or button puts you straight back at the start of the line, so a fall costs you almost nothing.</p></li>
+      <li class="feat"><h3>Go anywhere on the map</h3><p>Open the map, pick any point and drop in there. Each place also hides secrets to find.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="stills">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Pictures</span><h2>Shot in the game</h2>
+    <p class="text">Every picture on this page is captured from the game as it runs. Some show the game’s own display of speed and score. Select one to see it larger.</p></div>
+    <div class="grid g3 wall">
+      <button type="button"><img class="shot" src="img/jet-alps.jpg" alt="Jet wing banking over an Alpine valley at 269 km/h, with the game’s speed and fuel display" loading="lazy" width="1600" height="900"></button>
+      <button type="button"><img class="shot" src="img/snow-trick.jpg" alt="Snowboarder in the middle of a grab, with a combo score of 2,010 on screen" loading="lazy" width="1600" height="900"></button>
+      <button type="button"><img class="shot" src="img/still-bank.webp" alt="Wingsuit pilot turning hard beside an Alpine slope" loading="lazy" width="1920" height="1080"></button>
+      <button type="button"><img class="shot" src="img/village.jpg" alt="Jet wing flying low through a ring above the roofs of an Alpine village" loading="lazy" width="1280" height="720"></button>
+      <button type="button"><img class="shot" src="img/places.jpg" alt="The game’s list of places: the Alps and the Arctic, each with wingsuit, jet wing and snowboard" loading="lazy" width="1600" height="900"></button>
+      <button type="button"><img class="shot" src="img/poster-snowboard.webp" alt="Snowboarder riding past a stand of fir trees" loading="lazy" width="1920" height="1080"></button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="controls">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">How it plays</span><h2>Controls</h2>
+    <p class="text">Keyboard and controller, both built in. These are the keys the game starts with; every one of them can be changed in the settings. The controller names are the ones the game shows.</p></div>
+    <div class="tablebox"><table class="stack">
+      <thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead>
+      <tbody>
+        <tr><th>Steer</th><td data-l="Keyboard"><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td><td data-l="Controller">Left stick</td></tr>
+        <tr><th>Tuck or dive</th><td data-l="Keyboard"><kbd>W</kbd> or <kbd>↑</kbd></td><td data-l="Controller">Left stick</td></tr>
+        <tr><th>Brake or pull up</th><td data-l="Keyboard"><kbd>S</kbd> or <kbd>↓</kbd></td><td data-l="Controller">Left stick</td></tr>
+        <tr><th>Jump</th><td data-l="Keyboard"><kbd>Space</kbd></td><td data-l="Controller"><kbd>A</kbd></td></tr>
+        <tr><th>Trick</th><td data-l="Keyboard"><kbd>J</kbd> or <kbd>X</kbd></td><td data-l="Controller"><kbd>X</kbd></td></tr>
+        <tr><th>Grab, right hand</th><td data-l="Keyboard"><kbd>L</kbd> or <kbd>B</kbd></td><td data-l="Controller"><kbd>RT</kbd></td></tr>
+        <tr><th>Grab, left hand</th><td data-l="Keyboard"><kbd>K</kbd> or <kbd>C</kbd></td><td data-l="Controller"><kbd>LT</kbd></td></tr>
+        <tr><th>Send it (boost)</th><td data-l="Keyboard"><kbd>Shift</kbd></td><td data-l="Controller"><kbd>RB</kbd></td></tr>
+        <tr><th>Gear wheel (hold)</th><td data-l="Keyboard"><kbd>Tab</kbd> or <kbd>Q</kbd></td><td data-l="Controller"><kbd>LB</kbd>, or the d-pad</td></tr>
+        <tr><th>Look, aim the jet wing</th><td data-l="Keyboard">Mouse</td><td data-l="Controller">Right stick</td></tr>
+        <tr><th>Retry</th><td data-l="Keyboard"><kbd>R</kbd></td><td data-l="Controller"><kbd>Y</kbd></td></tr>
+        <tr><th>Map</th><td data-l="Keyboard"><kbd>M</kbd></td><td data-l="Controller"><kbd>View</kbd></td></tr>
+        <tr><th>Pause</th><td data-l="Keyboard"><kbd>Esc</kbd> or <kbd>P</kbd></td><td data-l="Controller"><kbd>Menu</kbd></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="looks">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Looks packs</span><h2>Ten packs of paint</h2>
+    <p class="text">Each pack paints your wingsuit, jet wing, snowboard and outfit in one design. They change how you look and nothing else: no speed, no score, no head start. A pack is planned at US$2.99. <span data-shut>The shop is not open yet.</span></p></div>
+    <ul class="grid g3">
+      <li class="card"><img class="shot" src="img/shop-aurora.jpg" width="1248" height="702" loading="lazy" alt="AURORA on a jet wing in the game’s shop: black, with glowing green, blue and violet contour lines">
+        <div class="in"><h3>AURORA</h3><p>Black, with contour lines that glow in the dark.</p></div></li>
+      <li class="card"><img class="shot" src="img/shop-magma.jpg" width="1600" height="900" loading="lazy" alt="MAGMA in the game’s shop: a jet wing covered in glowing orange cracks, priced US$2.99, with the button reading Shop opens soon">
+        <div class="in"><h3>MAGMA</h3><p>A cooling crust with the fire still moving under it.</p></div></li>
+      <li class="card"><img class="shot" src="img/shop-hazard.jpg" width="1600" height="900" loading="lazy" alt="HAZARD in the game’s shop: a black jet wing with glowing yellow and orange chevrons, priced US$2.99">
+        <div class="in"><h3>HAZARD</h3><p>Black, with warning chevrons that burn like embers.</p></div></li>
+    </ul>
+    <!-- list.mjs writes this list from shop.json. Do not edit it here. -->
+    <ul class="packs" data-packs>
+      <li><b>AURORA</b> <span>Black, with contour lines that glow in the dark.</span></li>
+      <li><b>HAZARD</b> <span>Black, with warning chevrons that burn like embers.</span></li>
+      <li><b>KOI</b> <span>One koi in black water, lit from inside.</span></li>
+      <li><b>GOLDEN HOUR</b> <span>The last sun on a dark sea, from gold to violet.</span></li>
+      <li><b>ABYSS</b> <span>A jellyfish from the deep sea, with lights beating down its arms.</span></li>
+      <li><b>MAGMA</b> <span>A cooling crust with the fire still moving under it.</span></li>
+      <li><b>KINTSUGI</b> <span>Black porcelain, mended with gold.</span></li>
+      <li><b>COSMOS</b> <span>A clear night, with constellations nobody has named yet.</span></li>
+      <li><b>CATHEDRAL</b> <span>Stained glass with the light behind it.</span></li>
+      <li><b>FROST</b> <span>Ice ferns growing in from the edges of a black night.</span></li>
+    </ul>
+    <p class="after"><a class="btn blue" href="store.html">See the packs</a></p>
+  </div>
+</section>
+
+<section class="band" id="tested">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Tested on</span><h2>What it has run on</h2>
+    <p class="text">These are our own measurements during development, not minimum requirements. Minimum requirements have not been worked out yet.</p></div>
+    <div class="tablebox"><table class="stack">
+      <thead><tr><th>Version</th><th>Machine</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><th>Windows</th><td data-l="Machine">NVIDIA RTX 3060, AMD Ryzen 5 2600, 32 GB of memory</td><td data-l="Result">About 60 frames a second in the Alps at 1280 × 720, on the second of four graphics levels</td></tr>
+        <tr><th>Browser version, in development</th><td data-l="Machine">MacBook with an Apple M1 Pro chip, in Chrome</td><td data-l="Result">56 to 60 frames a second in both places on the lowest graphics level</td></tr>
+        <tr><th>Not tested yet</th><td data-l="Machine">Safari, Firefox, Edge, phones and tablets; controllers in the browser version</td><td data-l="Result">Unknown</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Development</span><h2>Where it stands</h2>
+    <p class="text">SENDLINE is not finished and not released. The second list is what we plan to do next. They are plans, not promises, and there is no release date.</p></div>
+    <div class="cols">
+      <div><h3>Today</h3>
+        <ul class="ticks">
+          <li><b>Snowboard, wingsuit and jet wing</b> are playable in both places.</li>
+          <li><b>The Alps and the Arctic</b> are built, with events, missions and free ride.</li>
+          <li><b>The locker and the shop screen</b> are in the game. The shop is closed.</li>
+          <li><b>No public version.</b> Test play and sales are both switched off.</li>
+        </ul></div>
+      <div><h3>Planned</h3>
+        <ul class="ticks plan">
+          <li><b>Skis</b>, with poles, their own poses and tricks.</li>
+          <li><b>More tricks</b>, and a better-looking rider.</li>
+          <li><b>Better buildings</b> in the villages.</li>
+          <li><b>A test version</b> that runs in the browser.</li>
+          <li><b>The Windows release</b> and the looks shop.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="buy">
+  <div class="wrap">
+    <div class="deal">
+      <p class="sum" data-price>$2.99</p>
+      <div>
+        <h2>The full game</h2>
+        <p><b>Pay once. No ads.</b></p>
+        <ul><li>Both places, the Alps and the Arctic</li><li>Free ride, secrets and every unlock you can earn</li><li>Windows download</li></ul>
+        <a class="btn yellow" data-buy href="#buy">Buy the full game</a>
+        <p class="note" data-buynote>Not on sale yet. The full game is still being finished.</p>
+        <p class="note"><a data-play href="play/">Or test play it in your browser first</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap narrow">
+    <div class="head"><span class="eyebrow">Questions</span><h2>Short answers</h2></div>
+    <details><summary>Is it out yet?</summary><p>No. SENDLINE is in development. There is no public version and no release date. The Test play and Buy buttons on this page stay closed until there is something real behind them.</p></details>
+    <details><summary>What will it cost?</summary><p>The full game is planned at US$2.99, paid once. Each looks pack is planned at US$2.99 as well. Neither is on sale yet.</p></details>
+    <details><summary>Do the paid packs give an advantage?</summary><p>No. A pack is paint for your wingsuit, jet wing, snowboard and outfit. It changes nothing about speed, score or what you can unlock. Everything you can earn by riding, you still earn by riding.</p></details>
+    <details><summary>Are there loot boxes or random rewards for money?</summary><p>No. You see the pack, you see the price, and you get exactly that pack. There is no subscription either.</p></details>
+    <details><summary>Which platforms?</summary><p>Windows is the version that will be sold. A version that runs in the browser is being worked on for the test play, and so is a Mac version; neither has a date.</p></details>
+    <details><summary>Is skiing in the game?</summary><p>Not yet. Skis are being built and are not playable today. The snowboard, the wingsuit and the jet wing are.</p></details>
+    <details><summary>Are the pictures real?</summary><p>Yes. Every picture and the clip at the top are captured from the game as it runs. The clip plays at half speed. On the packs page, the pack pictures are studio shots of the game’s own models and paint.</p></details>
+    <details><summary>Where does the music come from?</summary><p>The music is by Scott Buckley, used under CC BY 4.0. The sounds are cut from public domain and CC0 recordings. Every track and recording is listed on the <a href="credits.html">credits page</a>.</p></details>
+  </div>
+</section>
+
+<section class="band" id="music">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Music and sound</span>
+        <h2>Music credits</h2>
+        <p class="lead" style="margin-top:var(--s5)">The music of SENDLINE is by Scott Buckley.</p>
+        <p class="text" style="margin-top:var(--s4)"><span data-count="tracks">21</span> of his tracks have been chosen for the game, each published before 2021 and released under CC BY 4.0. The effects and drums are cut from <span data-count="recordings">95</span> field recordings in the public domain or under CC0, and <span data-count="instruments">7</span> sampled instruments.</p>
+        <p class="after"><a class="btn line" href="credits.html#music">All tracks and recordings</a></p>
+      </div>
+      <div class="tablebox"><table class="stack">
+        <thead><tr><th>What</th><th>By</th><th>Licence</th></tr></thead>
+        <tbody>
+          <tr><th>Music</th><td data-l="By"><a href="https://www.scottbuckley.com.au">Scott Buckley</a>, 2016 to 2020</td><td data-l="Licence"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td></tr>
+          <tr><th>Recordings</th><td data-l="By">Many people, listed one by one</td><td data-l="Licence">Public domain, CC0 1.0</td></tr>
+          <tr><th>Instruments</th><td data-l="By">Versilian Community Sample Library</td><td data-l="Licence">CC0 1.0</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section id="press">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Press</span><h2>Fact sheet</h2></div>
+    <dl class="sheet">
+      <dt>Name</dt><dd>SENDLINE</dd>
+      <dt>What it is</dt><dd>An open-world mountain sports game</dd>
+      <dt>Sports</dt><dd>Snowboard, wingsuit, jet wing. Skis in development.</dd>
+      <dt>Places</dt><dd>The Alps (Lauterbrunnen and the Schilthorn) and an invented Arctic fjord</dd>
+      <dt>Platform</dt><dd>Windows. Browser and Mac versions in development.</dd>
+      <dt>Price</dt><dd>US$2.99 planned for the game, US$2.99 planned for each looks pack</dd>
+      <dt>Release</dt><dd>Not announced</dd>
+      <dt>Made with</dt><dd>Rust and the Bevy engine</dd>
+      <dt>Pictures</dt><dd>The pictures on this page are captured from the game.</dd>
+      <dt>Contact</dt><dd>A public contact address has not been set up yet.</dd>
+    </dl>
   </div>
 </section>
 </main>
 
-<footer>
-  <p>Every clip and still on this page is captured from the game, which is still in development. The clips play at half speed. The skin pack pictures are studio shots of the game’s own models and paint.</p>
-  <p>Alps terrain and imagery: Federal Office of Topography swisstopo.</p>
-  <p class="links"><a href="store.html">Skin packs</a><a href="legal.html#refunds">Refunds</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a></p>
-</footer>
+<footer><div class="wrap">
+  <div class="top">
+    <div><a class="logo" href="#top">SENDLINE</a><p>Snowboard, wingsuit and jet wing in the Alps and the Arctic. In development.</p></div>
+    <div><h3>The game</h3><ul><li><a href="#sports">Sports</a></li><li><a href="#places">Places</a></li><li><a href="#controls">Controls</a></li><li><a href="#status">Development</a></li><li><a href="#faq">Questions</a></li></ul></div>
+    <div><h3>Credits</h3><ul><li><a href="credits.html#music">Music credits</a></li><li><a href="credits.html#recordings">Sound recordings</a></li><li><a href="credits.html#maps">Maps and scans</a></li><li><a href="credits.html#licences">Licences</a></li></ul></div>
+    <div><h3>Shop and legal</h3><ul><li><a href="store.html">Looks packs</a></li><li><a href="legal.html#refunds">Refunds</a></li><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li></ul></div>
+  </div>
+  <div class="small">
+    <p>Every picture on this page and the clip at the top are captured from the game, which is still in development and may change. The clip plays at half speed.</p>
+    <p>Music by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au. Alps terrain and imagery: ©swisstopo, Federal Office of Topography swisstopo. Fira Sans and Sendline are used under the SIL Open Font License 1.1.</p>
+    <p>The refund, terms and privacy pages are drafts and may change before anything goes on sale.</p>
+  </div>
+</div></footer>
 <p id="say" role="status"></p>
-<dialog id="zoom" aria-label="Full size still"><img alt=""><button class="btn yellow" autofocus>Close</button></dialog>
+<dialog id="zoom" aria-label="Full size picture"><img alt=""><button class="btn yellow" autofocus>Close</button></dialog>
 <script src="site.js"></script>
 <script type="module" src="store.js"></script>
 </body>

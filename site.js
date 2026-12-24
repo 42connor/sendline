@@ -30,11 +30,10 @@ let play = false, link = '', timer;
 const say = t => { const s = document.getElementById('say'); s.textContent = t; clearTimeout(timer); timer = setTimeout(() => s.textContent = '', 6000); };
 $$('[data-play]').forEach(a => a.addEventListener('click', e => { if (!play) { e.preventDefault(); say('Test play opens soon. The browser build is still being made.'); } }));
 $$('.deal [data-buy]').forEach(a => a.addEventListener('click', e => { if (!link) { e.preventDefault(); say('Not on sale yet. The full game is still being finished.'); } }));
-// The Sendline font has no dollar sign, so the price draws one from its own S (see .usd).
+// The Sendline font has no dollar sign, so the sign is set in the text font (see .usd).
 const price = p => $$('[data-price]').forEach(e => {
   e.textContent = p.replace('$', '');
-  if (p[0] === '$') { const s = document.createElement('span'); s.className = 'usd'; s.textContent = 'S'; e.prepend(s); }
-  e.setAttribute('role', 'img'); e.setAttribute('aria-label', p);
+  if (p[0] === '$') { const s = document.createElement('span'); s.className = 'usd'; s.textContent = '$'; e.prepend(s); }
 });
 price('$2.99');
 fetch('config.json').then(r => r.json()).then(c => {
