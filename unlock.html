@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your skin pack: SENDLINE</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer"><!-- the address holds the order reference: never pass it on -->
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/Sendline-BoldOblique.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/FiraSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-state="wait">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="./">SENDLINE</a><a class="btn yellow" href="store.html">Skin packs</a></header>
+<main id="main">
+<!-- The top slab says it all in one colour: blue while we look, yellow when it is yours, black when it is not. -->
+<section class="slab" aria-live="polite">
+  <h1 id="head">One second</h1>
+  <p id="say">Checking your order with Stripe.</p>
+  <noscript><p>This page needs JavaScript to fetch your code. Turn it on and reload. Your order is safe.</p></noscript>
+</section>
+<section class="codebox" id="box" hidden>
+  <label for="code">Your unlock code</label>
+  <textarea id="code" rows="3" readonly spellcheck="false" autocomplete="off"></textarea>
+</section>
+<button class="btn yellow big act" id="go" hidden></button>
+<section class="three">
+  <div><h2>Use it</h2><p>Copy the code, open the shop in SENDLINE and paste it there. It works offline, and on every computer you play on.</p><p>A pack changes looks only.</p></div>
+  <div><h2>Keep this</h2><p>Save this page’s address. It always gives you the same code, so you can come back if you lose it.</p><p>Anyone who has the address can see the code.</p></div>
+  <div><h2>Get help</h2><p id="contact">Use the contact details on your Stripe receipt.</p><p id="refline" hidden>Send this order reference: <span id="ref"></span></p></div>
+</section>
+</main>
+<footer>
+  <p class="links"><a href="./">The game</a><a href="store.html">Skin packs</a><a href="legal.html#refunds">Refunds</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a></p>
+</footer>
+<script src="unlock.js"></script>
+</body>
+</html>

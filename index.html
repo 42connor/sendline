@@ -7,6 +7,7 @@
 <meta name="description" content="Snowboard, wingsuit, surf and hydrofoil across four open worlds. A game in development.">
 <meta property="og:title" content="SENDLINE"><meta property="og:description" content="Snowboard, wingsuit, surf, hydrofoil. Four open worlds."><meta property="og:image" content="https://42connor.github.io/sendline/img/share.jpg">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
 <link rel="preload" href="fonts/Sendline-BoldOblique.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/FiraSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="img/poster-hero.webp" as="image" media="(min-aspect-ratio:1/1)" fetchpriority="high">
@@ -17,7 +18,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <a class="logo" href="#top">SENDLINE</a>
-  <nav><a href="#ride">Ride</a><a href="#stills">Stills</a><a href="#buy">Buy</a></nav>
+  <nav><a href="#ride">Ride</a><a href="#stills">Stills</a><a href="#skins">Skins</a><a href="#buy">Buy</a></nav>
   <button id="motion" type="button">Pause video</button>
   <a class="btn yellow" data-play href="play/">Test play</a>
 </header>
@@ -76,13 +77,22 @@
   </div>
 </section>
 
+<section class="skins" id="skins">
+  <h2 class="wide">Skin packs</h2>
+  <div class="tiles" data-tiles></div>
+  <div class="band">
+    <div class="tag"><p>Paint for everything you wear and ride. Looks only, no advantage.</p><p class="note" data-shut>Not on sale yet.</p></div>
+    <a class="btn blue big" href="store.html">See the packs</a>
+  </div>
+</section>
+
 <section class="buy" id="buy">
   <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-alps-tall.webp"><img src="img/poster-alps.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="alps" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="deal">
     <h2><span data-price>$2.99</span></h2>
     <div class="terms">
       <p class="once">Pay once. No ads. Yours.</p>
-      <ul><li>All four worlds, every course</li><li>Free roam, secrets and every unlock</li><li>Windows download</li></ul>
+      <ul><li>All four worlds, every course</li><li>Free roam, secrets and every unlock you can earn</li><li>Windows download</li></ul>
       <a class="btn yellow big" data-buy href="#buy">Buy the full game</a>
       <p class="note" data-buynote>Not on sale yet. The full game is still being finished.</p>
       <a class="free" data-play href="play/">Or test play it in your browser first</a>
@@ -92,11 +102,13 @@
 </main>
 
 <footer>
-  <p>Everything on this page is captured from the game, which is still in development. The clips play at half speed.</p>
+  <p>Every clip and still on this page is captured from the game, which is still in development. The clips play at half speed.</p>
   <p>Alps terrain and imagery: Federal Office of Topography swisstopo.</p>
+  <p class="links"><a href="store.html">Skin packs</a><a href="legal.html#refunds">Refunds</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a></p>
 </footer>
 <p id="say" role="status"></p>
 <dialog id="zoom" aria-label="Full size still"><img alt=""><button class="btn yellow" autofocus>Close</button></dialog>
 <script src="site.js"></script>
+<script src="store.js"></script>
 </body>
 </html>

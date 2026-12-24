@@ -1,5 +1,8 @@
 {
   "play_ready": false,
   "stripe_payment_link": "",
-  "price": "$2.99"
+  "price": "$2.99",
+  "delivery_url": "",
+  "delivery_url_test": "",
+  "support_contact": ""
 }

@@ -1,0 +1,28 @@
+{
+  "price": "US$2.99",
+  "currency": "usd",
+  "public_key": "",
+  "gear": [
+    { "name": "Outfit", "what": "Jacket, pants, helmet, pack and suit" },
+    { "name": "Boards", "what": "Snowboard and surfboard" },
+    { "name": "Hydrofoil", "what": "Foil board and hand wing" },
+    { "name": "Wingsuit", "what": "Suit and parachute" },
+    { "name": "Jet wing", "what": "The whole shell" },
+    { "name": "Smoke", "what": "A trail in the pack’s colours" }
+  ],
+  "packs": {
+    "hazard": { "name": "HAZARD", "line": "Warning chevrons in black, yellow and blue.", "colour": "#ffcc00", "image": "", "image_tall": "", "alt": "", "link": "", "orders": {} },
+    "koi": { "name": "KOI", "line": "White, red and ink, scaled like a pond fish.", "colour": "#db260d", "image": "", "image_tall": "", "alt": "", "link": "", "orders": {} },
+    "golden": { "name": "GOLDEN HOUR", "line": "Seventies sunset stripes, cream to maroon.", "colour": "#f27a17", "image": "", "image_tall": "", "alt": "", "link": "", "orders": {} },
+    "aurora": { "name": "AURORA", "line": "Black, with contour lines that glow in the dark.", "colour": "#1ad9b3", "image": "", "image_tall": "", "alt": "", "link": "", "orders": {} }
+  },
+  "test": {
+    "public_key": "",
+    "packs": {
+      "hazard": { "link": "", "orders": {} },
+      "koi": { "link": "", "orders": {} },
+      "golden": { "link": "", "orders": {} },
+      "aurora": { "link": "", "orders": {} }
+    }
+  }
+}
