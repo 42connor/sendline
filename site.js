@@ -5,11 +5,14 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 let off = calm.matches;
 const seen = new Set();
 // A clip loads only when it is near the screen and plays only while it is on it.
-const load = v => { if (!v.src) v.src = `video/${v.dataset.clip}.mp4`; };
+// Upright screens get their own upright take, not a crop of the wide one.
+const tall = matchMedia('(max-aspect-ratio:1/1)');
+const load = v => { if (!v.src) v.src = `video/${v.dataset.clip}${tall.matches ? '-tall' : ''}.mp4`; };
 // The still stays up until the clip has really drawn a frame, so there is never a blank in between.
 const reveal = v => { const show = () => v.classList.add('live'); v.requestVideoFrameCallback ? v.requestVideoFrameCallback(show) : v.addEventListener('timeupdate', show, { once: true }); };
 const sync = v => { if (!off && seen.has(v)) { load(v); v.play().catch(() => {}); } else v.pause(); };
 vids.forEach(reveal);
+tall.addEventListener('change', () => vids.forEach(v => { if (!v.src) return; v.classList.remove('live'); v.removeAttribute('src'); v.load(); reveal(v); sync(v); }));
 const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !off) { load(e.target); e.target.preload = 'auto'; } }), { rootMargin: '60%' });
 const on = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); sync(e.target); }), { threshold: .05 });
 vids.forEach(v => { near.observe(v); on.observe(v); });
@@ -17,10 +20,6 @@ const m = document.getElementById('motion');
 const set = o => { off = o; m.textContent = off ? 'Play video' : 'Pause video'; vids.forEach(sync); };
 m.onclick = () => set(!off); set(off);
 calm.addEventListener('change', e => set(e.matches));
-
-// On phones the hero word sits right above the blue slab, whatever height the slab wraps to.
-const slab = document.querySelector('.slab');
-new ResizeObserver(() => slab.parentElement.style.setProperty('--slab', slab.offsetHeight + 'px')).observe(slab);
 
 const z = document.getElementById('zoom');
 $$('.wall button').forEach(b => b.onclick = () => { const i = b.firstElementChild, t = z.querySelector('img'); t.src = i.src; t.alt = i.alt; z.showModal(); });
@@ -31,8 +30,15 @@ let play = false, link = '', timer;
 const say = t => { const s = document.getElementById('say'); s.textContent = t; clearTimeout(timer); timer = setTimeout(() => s.textContent = '', 6000); };
 $$('[data-play]').forEach(a => a.addEventListener('click', e => { if (!play) { e.preventDefault(); say('Test play opens soon. The browser build is still being made.'); } }));
 $$('.deal [data-buy]').forEach(a => a.addEventListener('click', e => { if (!link) { e.preventDefault(); say('Not on sale yet. The full game is still being finished.'); } }));
+// The Sendline font has no dollar sign, so the price draws one from its own S (see .usd).
+const price = p => $$('[data-price]').forEach(e => {
+  e.textContent = p.replace('$', '');
+  if (p[0] === '$') { const s = document.createElement('span'); s.className = 'usd'; s.textContent = 'S'; e.prepend(s); }
+  e.setAttribute('role', 'img'); e.setAttribute('aria-label', p);
+});
+price('$2.99');
 fetch('config.json').then(r => r.json()).then(c => {
-  $$('[data-price]').forEach(e => e.textContent = c.price);
+  price(c.price);
   play = c.play_ready === true;
   link = /^https:\/\/buy\.stripe\.com\//.test(c.stripe_payment_link) ? c.stripe_payment_link : '';
   if (link) { $$('[data-buy]').forEach(a => a.href = link); document.querySelector('[data-buynote]').hidden = true; }

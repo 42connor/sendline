@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SENDLINE</title>
 <meta name="description" content="Snowboard, wingsuit, surf and hydrofoil across four open worlds. A game in development.">
-<meta property="og:title" content="SENDLINE"><meta property="og:description" content="Snowboard, wingsuit, surf, hydrofoil. Four open worlds."><meta property="og:image" content="https://42connor.github.io/sendline/img/snowboard.webp">
+<meta property="og:title" content="SENDLINE"><meta property="og:description" content="Snowboard, wingsuit, surf, hydrofoil. Four open worlds."><meta property="og:image" content="https://42connor.github.io/sendline/img/share.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="fonts/Sendline-BoldOblique.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/FiraSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="img/poster-hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/poster-hero.webp" as="image" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" href="img/poster-hero-tall.webp" as="image" media="(max-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -23,53 +24,60 @@
 
 <main id="main">
 <section class="shot hero" id="top">
-  <div class="film"><img src="img/poster-hero.webp" alt="" width="1600" height="900" fetchpriority="high"><video data-clip="hero" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-hero-tall.webp"><img src="img/poster-hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture><video data-clip="hero" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <h1 aria-label="Sendline"><span>SEND</span><span>LINE</span></h1>
-  <div class="slab">
-    <p>Snowboard, wingsuit, surf and hydrofoil across four open worlds.</p>
-    <div class="acts"><a class="btn yellow big" data-play href="play/">Test play</a><a class="btn black big" data-buy href="#buy">Buy <span data-price>$2.99</span></a></div>
-    <p class="note" data-status>Still in development. Test play and sales are not open yet.</p>
+  <div class="band">
+    <div class="tag"><p>Snowboard, wingsuit, surf and hydrofoil across four open worlds.</p><p class="note" data-status>Still in development. Test play and sales are not open yet.</p></div>
+    <a class="btn yellow big" data-play href="play/">Test play</a>
+    <a class="btn blue big" data-buy href="#buy">Buy <span data-price>$2.99</span></a>
   </div>
 </section>
 
 <section class="shot snow" id="ride">
-  <div class="film"><img src="img/poster-snowboard.webp" alt="" width="1600" height="900" loading="lazy"><video data-clip="snowboard" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <h2><span>Snowboard</span></h2>
-  <p class="tag">Real terrain from Lauterbrunnen, Switzerland. Carve it, spin off it, then jump off a cliff and open the wingsuit.</p>
+  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-snowboard-tall.webp"><img src="img/poster-snowboard.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="snowboard" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="band">
+    <h2>Snowboard</h2>
+    <div class="tag"><p>Real terrain from Lauterbrunnen, Switzerland. Carve it, spin off it, then jump off a cliff and open the wingsuit.</p></div>
+  </div>
 </section>
 
 <section class="shot wing">
-  <div class="film"><img src="img/poster-wingsuit.webp" alt="" width="1600" height="900" loading="lazy"><video data-clip="wingsuit" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <h2>Wingsuit</h2>
-  <p class="tag">Dive at the pyramids of Giza. The closer you fly to the ground, the more you score.</p>
+  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-wingsuit-tall.webp"><img src="img/poster-wingsuit.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="wingsuit" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="band">
+    <h2>Wingsuit</h2>
+    <div class="tag"><p>Skim a knife-edge ridge above an Arctic fjord. The closer you fly to the ground, the more you score.</p></div>
+  </div>
 </section>
 
 <section class="shot surf">
-  <div class="film"><img src="img/poster-surf.webp" alt="" width="1600" height="900" loading="lazy"><video data-clip="surf" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <h2>Surf</h2>
-  <p class="tag">The wave throws over your head. Stay in the barrel as long as you dare.</p>
+  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-surf-tall.webp"><img src="img/poster-surf.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="surf" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="band">
+    <h2>Surf</h2>
+    <div class="tag"><p>The wave throws over your head. Stay in the barrel as long as you dare.</p></div>
+  </div>
 </section>
 
 <section class="shot foil">
-  <div class="film"><img src="img/poster-foil.webp" alt="" width="1600" height="900" loading="lazy"><video data-clip="foil" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <h2 aria-label="Hydrofoil"><span>Hydro</span><span>foil</span></h2>
-  <p class="tag">Pump up off the water and fly on one thin wing, all the way round the island.</p>
+  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-foil-tall.webp"><img src="img/poster-foil.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="foil" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="band">
+    <h2>Hydrofoil</h2>
+    <div class="tag"><p>Pump up off the water and fly on one thin wing.</p></div>
+  </div>
 </section>
 
 <section class="stills" id="stills">
   <h2>Shot in game</h2>
   <div class="wall">
-    <button class="full"><img src="img/barrel.webp" alt="View out from inside a breaking wave" loading="lazy" width="1280" height="720"></button>
-    <button class="tall"><img src="img/island.webp" alt="Rider on a hydrofoil board holding a wing, in front of steep green island cliffs" loading="lazy" width="1280" height="720"></button>
-    <button class="wide"><img src="img/arctic.webp" alt="Snowboarder dropping toward an Arctic fjord with the live speed and timer display" loading="lazy" width="1280" height="720"></button>
-    <button class="wide"><img src="img/powder.webp" alt="Snowboarder throwing up a cloud of powder in the Alps" loading="lazy" width="1280" height="720"></button>
-    <button class="wide"><img src="img/foil.webp" alt="Hydrofoil rider flying above the water toward a low sun" loading="lazy" width="1280" height="720"></button>
-    <button class="tall"><img src="img/giza.webp" alt="Wingsuit pilot diving at the pyramids of Giza at dusk" loading="lazy" width="1280" height="720"></button>
+    <button class="full"><img src="img/still-iceberg.webp" alt="Hydrofoil rider holding a red and white wing, with snowy Arctic peaks behind" loading="lazy" width="1920" height="1080"></button>
+    <button><img src="img/still-alps.webp" alt="Wingsuit pilot flying beside a snow-covered Alpine ridge" loading="lazy" width="1920" height="1080"></button>
+    <button><img src="img/still-dusk.webp" alt="Hydrofoil rider at dusk under a violet Arctic sky, with a course gate lit ahead" loading="lazy" width="1920" height="1080"></button>
+    <button><img src="img/still-lagoon.webp" alt="Hydrofoil rider mid-air above a tropical lagoon, with green cliffs behind" loading="lazy" width="1920" height="1080"></button>
+    <button><img src="img/still-giza.webp" alt="Wingsuit pilot flying straight at a pyramid at Giza" loading="lazy" width="1920" height="1080"></button>
   </div>
 </section>
 
-<section class="shot buy" id="buy">
-  <div class="film"><img src="img/poster-arctic.webp" alt="" width="1600" height="900" loading="lazy"><video data-clip="arctic" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+<section class="buy" id="buy">
+  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-alps-tall.webp"><img src="img/poster-alps.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="alps" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="deal">
     <h2><span data-price>$2.99</span></h2>
     <div class="terms">
@@ -84,7 +92,7 @@
 </main>
 
 <footer>
-  <p>Everything on this page is captured from the game, which is still in development. The clips are slowed to half speed, with brightness evened out so they don't flash.</p>
+  <p>Everything on this page is captured from the game, which is still in development. The clips play at half speed.</p>
   <p>Alps terrain and imagery: Federal Office of Topography swisstopo.</p>
 </footer>
 <p id="say" role="status"></p>
