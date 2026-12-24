@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SENDLINE</title>
-<meta name="description" content="Snowboard, wingsuit, surf and hydrofoil across four open worlds. A game in development.">
-<meta property="og:title" content="SENDLINE"><meta property="og:description" content="Snowboard, wingsuit, surf, hydrofoil. Four open worlds."><meta property="og:image" content="https://42connor.github.io/sendline/img/share.jpg">
+<meta name="description" content="Wingsuit, jet wing and snowboard in the Alps and the Arctic. A game in development.">
+<meta property="og:title" content="SENDLINE"><meta property="og:description" content="Wingsuit, jet wing and snowboard in the Alps and the Arctic."><meta property="og:image" content="https://42connor.github.io/sendline/img/share.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/Sendline-BoldOblique.ttf" as="font" type="font/ttf" crossorigin>
@@ -29,21 +29,13 @@
   <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-hero-tall.webp"><img src="img/poster-hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture><video data-clip="hero" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <h1 aria-label="Sendline"><span>SEND</span><span>LINE</span></h1>
   <div class="band">
-    <div class="tag"><p>Snowboard, wingsuit, surf and hydrofoil across four open worlds.</p><p class="note" data-status>Still in development. Test play and sales are not open yet.</p></div>
+    <div class="tag"><p>Wingsuit, jet wing and snowboard in the Alps and the Arctic.</p><p class="note" data-status>Still in development. Test play and sales are not open yet.</p></div>
     <a class="btn yellow big" data-play href="play/">Test play</a>
     <a class="btn blue big" data-buy href="#buy">Buy <span data-price>$2.99</span></a>
   </div>
 </section>
 
-<section class="shot snow" id="ride">
-  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-snowboard-tall.webp"><img src="img/poster-snowboard.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="snowboard" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="band">
-    <h2>Snowboard</h2>
-    <div class="tag"><p>Real terrain from Lauterbrunnen, Switzerland. Carve it, spin off it, then jump off a cliff and open the wingsuit.</p></div>
-  </div>
-</section>
-
-<section class="shot wing">
+<section class="shot wing" id="ride">
   <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-wingsuit-tall.webp"><img src="img/poster-wingsuit.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="wingsuit" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="band">
     <h2>Wingsuit</h2>
@@ -51,30 +43,22 @@
   </div>
 </section>
 
-<section class="shot surf">
-  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-surf-tall.webp"><img src="img/poster-surf.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="surf" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+<section class="shot snow">
+  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-snowboard-tall.webp"><img src="img/poster-snowboard.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="snowboard" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="band">
-    <h2>Surf</h2>
-    <div class="tag"><p>The wave throws over your head. Stay in the barrel as long as you dare.</p></div>
-  </div>
-</section>
-
-<section class="shot foil">
-  <div class="film"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-foil-tall.webp"><img src="img/poster-foil.webp" alt="" width="1920" height="1080" loading="lazy"></picture><video data-clip="foil" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="band">
-    <h2>Hydrofoil</h2>
-    <div class="tag"><p>Pump up off the water and fly on one thin wing.</p></div>
+    <h2>Snowboard</h2>
+    <div class="tag"><p>Real terrain from Lauterbrunnen, Switzerland. Carve it, spin off it, then jump off a cliff and open the wingsuit.</p></div>
   </div>
 </section>
 
 <section class="stills" id="stills">
   <h2>Shot in game</h2>
   <div class="wall">
-    <button class="full"><img src="img/still-iceberg.webp" alt="Hydrofoil rider holding a red and white wing, with snowy Arctic peaks behind" loading="lazy" width="1920" height="1080"></button>
+    <button class="full"><img src="img/still-fjord.webp" alt="Snowboarder at the edge of a snow slope, with an Arctic fjord and sharp peaks below" loading="lazy" width="1920" height="1080"></button>
+    <button><img src="img/still-gate.webp" alt="Wingsuit pilot flying through an orange ring above the Arctic coast" loading="lazy" width="1920" height="1080"></button>
+    <button><img src="img/still-powder.webp" alt="Snowboarder throwing up powder, with the Alps along the horizon" loading="lazy" width="1920" height="1080"></button>
+    <button><img src="img/still-bank.webp" alt="Wingsuit pilot turning hard beside an Alpine slope" loading="lazy" width="1920" height="1080"></button>
     <button><img src="img/still-alps.webp" alt="Wingsuit pilot flying beside a snow-covered Alpine ridge" loading="lazy" width="1920" height="1080"></button>
-    <button><img src="img/still-dusk.webp" alt="Hydrofoil rider at dusk under a violet Arctic sky, with a course gate lit ahead" loading="lazy" width="1920" height="1080"></button>
-    <button><img src="img/still-lagoon.webp" alt="Hydrofoil rider mid-air above a tropical lagoon, with green cliffs behind" loading="lazy" width="1920" height="1080"></button>
-    <button><img src="img/still-giza.webp" alt="Wingsuit pilot flying straight at a pyramid at Giza" loading="lazy" width="1920" height="1080"></button>
   </div>
 </section>
 
@@ -101,7 +85,7 @@
     <h2><span data-price>$2.99</span></h2>
     <div class="terms">
       <p class="once">Pay once. No ads. Yours.</p>
-      <ul><li>All four worlds, every course</li><li>Free roam, secrets and every unlock you can earn</li><li>Windows download</li></ul>
+      <ul><li>Both worlds, the Alps and the Arctic</li><li>Free roam, secrets and every unlock you can earn</li><li>Windows download</li></ul>
       <a class="btn yellow big" data-buy href="#buy">Buy the full game</a>
       <p class="note" data-buynote>Not on sale yet. The full game is still being finished.</p>
       <a class="free" data-play href="play/">Or test play it in your browser first</a>

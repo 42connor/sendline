@@ -33,8 +33,6 @@ header :focus-visible{outline-offset:-5px}
 .hero .film{background:linear-gradient(#8ba2ba,#a8b9c9,#cbcac6,#c0b7b1,#cac3bd)}
 .snow .film{background:linear-gradient(#647a92,#7c8485,#b1b3b3,#c2c2c5,#d0d0d0)}
 .wing .film{background:linear-gradient(#a2aab1,#7b818b,#73787f,#878787,#95928f)}
-.surf .film{background:linear-gradient(#648398,#70939e,#648388,#4c7479,#2a595b)}
-.foil .film{background:linear-gradient(#748091,#868b92,#908d8a,#727c87,#2a3e54)}
 .buy .film{background:linear-gradient(#738dac,#8ea6bd,#9da8b4,#8d97a6,#8794a4)}
 
 /* Sport footage stops partway down its band, so the rider is never hidden behind it. */
@@ -43,7 +41,7 @@ header :focus-visible{outline-offset:-5px}
 .band{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:stretch}
 .band h2{--f:15cqw;font-size:var(--f);padding:.16em .2em .16em calc(var(--g) - .02em)}
 .tag{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px var(--g);background:var(--k);font-size:clamp(17px,1.45vw,24px);line-height:1.3;flex:1 1 0;min-width:0}.tag>*{max-width:34em}
-.snow h2,.surf h2{background:var(--y);color:var(--k)}.wing h2,.foil h2{background:var(--b);color:var(--w)}
+.snow h2{background:var(--y);color:var(--k)}.wing h2{background:var(--b);color:var(--w)}
 
 .hero h1{position:absolute;left:var(--g);right:var(--g);top:var(--g);color:var(--k);font-size:calc((100cqw - 2*var(--g))/3.33);margin-left:-.02em}
 .hero h1 span{display:inline-block}
@@ -87,11 +85,11 @@ dialog{margin:auto;padding:0;border:0;background:var(--k);max-width:96vw}dialog:
 .tabs button{flex:1 1 0;min-width:max-content;min-height:60px;padding:0 12px;border:0;background:var(--k);color:var(--w);font:400 clamp(17px,2.1vw,32px)/.7 Send,Impact,sans-serif;white-space:nowrap;cursor:pointer}
 .tabs button:hover{background:var(--b)}.tabs [aria-selected=true]{background:var(--back);color:var(--ink);box-shadow:inset 0 8px var(--y)}
 .show{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--back);color:var(--ink)}
-.look{position:relative;min-height:0}.look img{position:absolute;inset:0;width:100%;height:100%;padding:clamp(14px,2.2vw,36px);object-fit:contain}
-/* The paint's own light: a blurred copy behind the gear, and a slow gleam that only bright paint picks up. */
-.look{isolation:isolate}.look .bloom{filter:blur(34px) saturate(1.6) brightness(1.9);mix-blend-mode:screen;opacity:.75;animation:breathe 8s ease-in-out infinite alternate}
-.look .gleam{filter:contrast(3.4) brightness(1.15);mix-blend-mode:screen;--m:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 100% 0/300% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m);animation:gleam 11s ease-in-out infinite}
-@keyframes breathe{from{opacity:.55}to{opacity:.9}}@keyframes gleam{0%{-webkit-mask-position:100% 0;mask-position:100% 0}65%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
+.look{position:relative;min-height:0}.look img{position:absolute;inset:0;width:100%;height:100%;padding:clamp(6px,1vw,18px);object-fit:contain}
+/* The paint's own light is a picture of its own (KEY-VIEW-g): it breathes slowly, and a gleam runs through the lines. */
+.look{isolation:isolate}.look .bloom{mix-blend-mode:screen;opacity:.14;animation:breathe 8s ease-in-out infinite alternate}
+.look .gleam{filter:brightness(1.5);mix-blend-mode:plus-lighter;--m:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 100% 0/300% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m);animation:gleam 11s ease-in-out infinite}
+@keyframes breathe{from{opacity:0}to{opacity:.28}}@keyframes gleam{0%{-webkit-mask-position:100% 0;mask-position:100% 0}65%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
 .still .bloom{animation:none}.still .look .gleam{display:none}
 .info{container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g) var(--g) var(--g) 0}
 .info h1{font-size:clamp(24px,2.1vw,32px);margin-bottom:.9em}
@@ -104,16 +102,16 @@ dialog{margin:auto;padding:0;border:0;background:var(--k);max-width:96vw}dialog:
 .stage :focus-visible{outline:6px solid var(--b);outline-offset:-6px;box-shadow:inset 0 0 0 10px var(--w)}
 .thumbs{display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:4px;padding-top:4px;background:var(--k)}
 .thumbs button{display:flex;flex-direction:column;padding:0;border:0;background:var(--back);color:var(--ink);font:700 15px/1 Fira,Arial,sans-serif;cursor:pointer}
-.thumbs img{width:100%;height:clamp(70px,11vh,110px);padding:8px;object-fit:contain}
+.thumbs img{width:100%;height:clamp(84px,15vh,150px);object-fit:cover}
 .thumbs span{width:100%;padding:9px 4px;background:var(--k);color:var(--w);white-space:nowrap}.thumbs button:hover span{background:var(--b)}
 .thumbs span{border-top:4px solid var(--k)}.thumbs [aria-pressed=true] span{background:var(--y);color:var(--k)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px calc(2*var(--g));padding:calc(var(--g)*1.1) var(--g)}
 .rules{font-size:clamp(18px,1.6vw,24px);line-height:1.3;max-width:27em}
 /* The grid of packs, on store.html and the front page. */
 .all{background:var(--k)}.all h2{font-size:clamp(48px,6vw,96px)}
-/* Any number of packs fills the width: up to four in a row, or rows of three. */
+/* Any number of packs fills the width: up to four in a row, rows of three, or from ten on rows of five. */
 .cards{display:flex;flex-wrap:wrap;gap:4px;padding:0;list-style:none;background:var(--k)}
-.cards li{flex:1 1 calc(25% - 4px)}.cards:has(li:nth-child(5)) li{flex-basis:calc(33.3% - 4px)}
+.cards li{flex:1 1 calc(25% - 4px)}.cards:has(li:nth-child(5)) li{flex-basis:calc(33.3% - 4px)}.cards:has(li:nth-child(10)) li{flex-basis:calc(20% - 4px)}
 .cards a{display:grid;grid-template-rows:auto auto 1fr auto;height:100%;padding:clamp(14px,1.7vw,28px);background:var(--back);color:var(--ink);text-decoration:none}
 .cards li:only-child a{grid-template:1fr auto auto 1fr/2fr 1fr;align-items:center;column-gap:var(--g)}.cards li:only-child img{grid-row:1/5}.cards li:only-child h3{align-self:end;font-size:clamp(40px,7vw,120px)}.cards li:only-child .price{align-self:start}
 .cards img{width:100%;height:auto;aspect-ratio:1;max-height:62svh;object-fit:contain}
@@ -151,12 +149,12 @@ header>.btn{margin-left:auto}nav+.btn,#motion+.btn{margin-left:0}
  .hero .band{grid-template-columns:1fr 1fr}.hero .tag{grid-column:1/-1}
  .big{min-height:72px;font-size:34px}
  .wall,.deal,footer{grid-template-columns:1fr}
- .skins .band,.intro,.three,.steps,.steps ol{grid-template-columns:1fr}.cards li,.cards:has(li:nth-child(5)) li{flex-basis:calc(50% - 4px)}.cards li:only-child a{display:block}
- .js .stage{height:auto;min-height:0}.show{display:block}.look{height:min(43svh,86vw)}.look img{padding:14px var(--g)}
+ .skins .band,.intro,.three,.steps,.steps ol{grid-template-columns:1fr}.cards li,.cards:has(li:nth-child(5)) li,.cards:has(li:nth-child(10)) li{flex-basis:calc(50% - 4px)}.cards li:only-child a{display:block}
+ .js .stage{height:auto;min-height:0}.show{display:block}.look{height:min(43svh,86vw)}.look img{padding:8px}
  .top{display:block;padding-block:26px}.rules{margin-top:18px}.info h1{margin-bottom:.7em}
  .info{display:block;padding:0 var(--g) 18px}.info h2{white-space:nowrap;font-size:min(calc(100cqi/var(--name,5)),15svh);line-height:.7;margin-bottom:22px}
  .info #line{font-size:18px}.ask{margin-top:16px;padding-top:16px}.ask .btn{min-height:60px;font-size:28px}
- .tabs button{min-height:52px}.thumbs{grid-template-columns:repeat(4,1fr)}.thumbs img{height:19vw;max-height:120px}.thumbs span{font-size:13px}
+ .tabs button{min-height:52px}.thumbs{grid-template-columns:repeat(4,1fr)}.thumbs img{height:22vw;max-height:150px}.thumbs span{font-size:13px}
  header>.btn{margin-left:auto}#motion+.btn{margin-left:0}.intro .tag+.tag{padding-top:0}
  .deal h2{font-size:calc((100vw - 2*var(--g))/2.36);padding-block:calc(var(--g) + .12em)}
 }
@@ -169,7 +167,6 @@ header>.btn{margin-left:auto}nav+.btn,#motion+.btn{margin-left:0}
  .tag{padding-block:10px;font-size:15px;gap:4px}.hero .tag{font-size:16px}.hero .note{font-size:14px}.big{min-height:52px;font-size:28px}
  .hero h1{font-size:min(calc((100cqw - 2*var(--g))/3.33),34cqh)}
  .hero .film{height:auto;bottom:70px}.hero .film img,.hero .film video{object-position:50% 78%}
- .surf .film>*,.surf .film img{object-position:50% 72%}
 }
 @media(max-width:360px){.big{font-size:28px}.logo{font-size:26px;padding-right:0}header .btn{padding:0 14px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){.btn:active{transform:none}.film video{transition:none}.look .bloom{animation:none}.look .gleam{display:none}}

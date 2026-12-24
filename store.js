@@ -1,7 +1,8 @@
 // Draws the skin packs from shop.json: the grid on the front page and the store page, and the stage on the store page.
 //
 // To add a pack: one more entry in "packs" (its key must match the game and never change) and its pictures,
-// shop/KEY-VIEW.webp and shop/KEY-VIEW-s.webp for each view. "lead" is the view it opens with.
+// for each view shop/KEY-VIEW.webp, KEY-VIEW-s.webp (close crop for the tile) and KEY-VIEW-g.webp (only the light of the
+// paint, same frame; leave it out for paint that does not shine). "lead" is the view it opens with.
 // Whatever has no picture yet is left out. Then run: node list.mjs
 // link: the pack's Stripe payment link. Empty means closed. Each pack opens by itself when its link is filled in.
 import { cards, open, picture } from './cards.js';
@@ -18,13 +19,13 @@ const stage = async (shop, packs, has) => {
   await document.fonts.load('100px Send'); const pen = document.createElement('canvas').getContext('2d'); pen.font = '100px Send';
   const wide = t => (pen.measureText(t).width + 8) / 100;
 
-  const thumb = v => make('button', { type: 'button', onclick: () => { view = v.id; draw(); } }, make('img', { alt: '', width: 400, height: 300, src: picture(key, v.id, true) }), make('span', {}, v.name));
+  const thumb = v => make('button', { type: 'button', onclick: () => { view = v.id; draw(); } }, make('img', { alt: '', width: 560, height: 240, src: picture(key, v.id, true) }), make('span', {}, v.name));
 
   const draw = async () => {
     const p = shop.packs[key], on = shop.views.find(v => v.id === view), mine = ++turn;
     // The old picture stays until the new one is ready, so nothing blinks.
     const src = picture(key, view), views = shop.views.filter(v => has(picture(key, v.id))), ok = await loads(src); if (mine !== turn) return;
-    if (ok) { pic.src = $('#bloom').src = $('#gleam').src = src; } pic.alt = `${p.name}: ${on.name.toLowerCase()}`;
+    if (ok) { pic.src = src; const g = src.replace('.webp', '-g.webp'); for (const e of [$('#bloom'), $('#gleam')]) if (!(e.hidden = !has(g))) e.src = g; } pic.alt = `${p.name}: ${on.name.toLowerCase()}`;
     const s = $('#stage').style; s.setProperty('--back', p.back); s.setProperty('--ink', p.ink);
     s.setProperty('--word', Math.max(...p.name.split(' ').map(wide))); s.setProperty('--name', wide(p.name));
     $('#pack').textContent = p.name; $('#line').textContent = p.line; $('#price').textContent = p.price || shop.price;

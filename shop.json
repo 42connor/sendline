@@ -10,9 +10,15 @@
   ],
   "packs": {
     "aurora": { "name": "AURORA", "line": "Black, with contour lines that glow in the dark.", "lead": "wing", "back": "#07040f", "ink": "#ffffff", "link": "", "orders": {} },
-    "hazard": { "name": "HAZARD", "line": "Warning chevrons in black, yellow and blue.", "lead": "wing", "back": "#0d2bf2", "ink": "#ffffff", "link": "", "orders": {} },
-    "koi": { "name": "KOI", "line": "White, red and ink, scaled like a pond fish.", "lead": "jet", "back": "#ede6d9", "ink": "#000000", "link": "", "orders": {} },
-    "golden": { "name": "GOLDEN HOUR", "line": "Seventies sunset stripes, cream to maroon.", "lead": "wing", "back": "#5c1a16", "ink": "#ffe9bd", "link": "", "orders": {} }
+    "hazard": { "name": "HAZARD", "line": "Black, with warning chevrons that burn like embers.", "lead": "wing", "back": "#1a0a02", "ink": "#ffffff", "link": "", "orders": {} },
+    "koi": { "name": "KOI", "line": "One koi in black water, lit from inside.", "lead": "wing", "back": "#0a0a1e", "ink": "#ffffff", "link": "", "orders": {} },
+    "golden": { "name": "GOLDEN HOUR", "line": "The last sun on a dark sea, from gold to violet.", "lead": "jet", "back": "#1a0a1e", "ink": "#ffffff", "link": "", "orders": {} },
+    "abyss": { "name": "ABYSS", "line": "A jellyfish from the deep sea, with lights beating down its arms.", "lead": "wing", "back": "#020a1e", "ink": "#ffffff", "link": "", "orders": {} },
+    "magma": { "name": "MAGMA", "line": "A cooling crust with the fire still moving under it.", "lead": "wing", "back": "#180604", "ink": "#ffffff", "link": "", "orders": {} },
+    "kintsugi": { "name": "KINTSUGI", "line": "Black porcelain, mended with gold.", "lead": "jet", "back": "#0c0e14", "ink": "#ffffff", "link": "", "orders": {} },
+    "cosmos": { "name": "COSMOS", "line": "A clear night, with constellations nobody has named yet.", "lead": "wing", "back": "#05071a", "ink": "#ffffff", "link": "", "orders": {} },
+    "cathedral": { "name": "CATHEDRAL", "line": "Stained glass with the light behind it.", "lead": "wing", "back": "#0a0610", "ink": "#ffffff", "link": "", "orders": {} },
+    "frost": { "name": "FROST", "line": "Ice ferns growing in from the edges of a black night.", "lead": "jet", "back": "#04101c", "ink": "#ffffff", "link": "", "orders": {} }
   },
   "test": {
     "public_key": "",
@@ -20,7 +26,13 @@
       "hazard": { "link": "", "orders": {} },
       "koi": { "link": "", "orders": {} },
       "golden": { "link": "", "orders": {} },
-      "aurora": { "link": "", "orders": {} }
+      "aurora": { "link": "", "orders": {} },
+      "abyss": { "link": "", "orders": {} },
+      "magma": { "link": "", "orders": {} },
+      "kintsugi": { "link": "", "orders": {} },
+      "cosmos": { "link": "", "orders": {} },
+      "cathedral": { "link": "", "orders": {} },
+      "frost": { "link": "", "orders": {} }
     }
   }
 }
