@@ -1,62 +1,118 @@
-@font-face{font-family:Send;src:url(fonts/Sendline-BoldOblique.ttf);font-display:swap}
+@font-face{font-family:Send;src:url(fonts/Sendline-BoldOblique.ttf);font-display:block}
 @font-face{font-family:Fira;src:url(fonts/FiraSans-Regular.ttf);font-display:swap}
 @font-face{font-family:Fira;font-weight:700;src:url(fonts/FiraSans-Bold.ttf);font-display:swap}
-:root{color-scheme:dark;--k:#000;--b:#0a2cff;--y:#ffe500;--w:#fff;--g:max(20px,3.2vw)}
+:root{color-scheme:dark;--k:#000;--b:#0a2cff;--y:#ffe500;--w:#fff;--g:max(18px,2.6vw);--bar:60px}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-behavior:smooth;background:var(--k)}
+html{background:var(--k);-webkit-text-size-adjust:100%}
 body{background:var(--k);color:var(--w);font:700 18px/1.4 Fira,Arial,sans-serif;overflow-x:clip}
-h1,h2,.logo,.btn{font-family:Send,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.82}
+/* Sendline capitals are exactly .7em tall and sit on the baseline, so line-height .7 makes the box the letters. */
+h1,h2,.logo,.btn{font-family:Send,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.7;white-space:nowrap}
 a{color:inherit}img,video{display:block;max-width:100%}
-:focus-visible{outline:5px solid var(--y);outline-offset:4px}.yellow:focus-visible,.deal :focus-visible{outline-color:var(--w)}
+:focus-visible{outline:5px solid var(--y);outline-offset:4px}.yellow:focus-visible,.deal :focus-visible,.slab :focus-visible{outline-color:var(--w)}
 .skip{position:fixed;left:0;top:-90px;z-index:9;background:var(--y);color:var(--k);padding:16px}.skip:focus{top:0}
 
-header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:stretch;height:60px;background:var(--k)}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:stretch;height:var(--bar);background:var(--k)}
 .logo{display:flex;align-items:center;padding:0 var(--g);font-size:32px;text-decoration:none}
-nav{display:flex;margin-left:auto}nav a{display:flex;align-items:center;padding:0 20px;text-decoration:none}
-nav a:hover{background:var(--b)}
-header .btn{height:60px;box-shadow:none}
+nav{display:flex;margin-left:auto}nav a,#motion{display:flex;align-items:center;padding:0 20px;text-decoration:none}
+#motion{border:0;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+nav a:hover,#motion:hover{background:var(--b)}
+header :focus-visible{outline-offset:-5px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.3em;min-height:48px;padding:0 24px;font-size:26px;text-decoration:none;border:0;cursor:pointer}
-.yellow{background:var(--y);color:var(--k)}.blue{background:var(--b);color:var(--w)}
+.yellow{background:var(--y);color:var(--k)}.black{background:var(--k);color:var(--w)}
 .btn:hover{background:var(--w);color:var(--k)}.btn:active{transform:translate(4px,4px)}
-.big{min-height:76px;padding:0 34px;font-size:clamp(30px,3.4vw,46px)}
+.big{min-height:84px;padding:0 30px;font-size:clamp(32px,3.2vw,50px)}
 
-.shot{position:relative;height:100svh;min-height:560px;overflow:hidden;border-bottom:12px solid var(--k)}
-.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot>h2{position:absolute;left:0;bottom:0;padding:.13em .22em .1em var(--g);background:var(--y);color:var(--k);font-size:clamp(68px,15.5vw,270px)}
-.shot.r>h2{left:auto;right:0;background:var(--b);color:var(--w);padding:.13em var(--g) .1em .22em}
-.tag{position:absolute;left:0;top:60px;max-width:min(430px,82vw);padding:20px 24px 22px var(--g);background:var(--k);font-size:clamp(17px,1.5vw,21px)}
-.r .tag{left:auto;right:0;padding:20px var(--g) 22px 24px}
+/* Every shot is a full screen of footage. Its container units size the type, so words fit any window. */
+.shot{position:relative;height:100svh;min-height:600px;overflow:hidden;container-type:size;background:var(--k)}
+.film,.film>*{position:absolute;inset:0;width:100%;height:100%}
+.film>*{color:transparent;object-fit:cover;object-position:var(--at,50%) 50%}
+/* The still under each clip is the clip's own first frame. The clip fades in only once it has a frame to show. */
+.film video{opacity:0;transition:opacity .5s linear}.film video.live{opacity:1}
+.shot h2,.shot h1{position:absolute}
+/* Until a still arrives, its own colours hold the space, so a slow connection never jumps from black to snow. */
+.hero .film{background:linear-gradient(#93abc5,#aeb5c1,#c3c2c4,#d7d8d7,#d8d9d7)}
+.snow .film{background:linear-gradient(#648bb6,#8baecc,#afbdc9,#acb4bc,#abb5be)}
+.wing .film{background:linear-gradient(#c4cece,#ae9985,#746761,#6d5d58,#615856)}
+.surf .film{background:linear-gradient(#7793ae,#94aabb,#82999d,#2b646e,#0a5358)}
+.foil .film{background:linear-gradient(#6e8fb1,#98b0bf,#748895,#2c5877,#0c3f63)}
+.buy .film{background:linear-gradient(#c3c2bc,#919091,#bbb0a2,#ebdfc5,#eee2c7)}
+.tag{position:absolute;max-width:min(440px,78cqw);padding:24px var(--g);font-size:clamp(18px,1.6vw,24px);line-height:1.3;background:var(--k)}
 
-.hero h1{position:absolute;left:-.03em;top:76px;color:var(--y);font-size:28.6vw;white-space:nowrap}
-.slab{position:absolute;right:0;bottom:0;background:var(--k);padding:26px 0 0 28px;max-width:min(680px,100%)}
-.slab p{max-width:26em;padding-right:var(--g);font-size:clamp(18px,1.7vw,23px)}
-.acts{display:flex;margin-top:22px}.acts .btn{flex:1 0 auto}
-.slab .note{font-size:16px;font-weight:400;padding:12px 20px 14px 0}.note:empty{display:none}
+.hero h1{left:0;bottom:0;color:var(--k);font-size:29.6cqw;padding-left:.02em}
+.hero h1 span{display:inline-block}
+.slab{position:absolute;right:0;top:var(--bar);width:min(600px,100%);background:var(--b)}
+.slab p{padding:26px var(--g) 24px 28px;font-size:clamp(20px,1.9vw,28px);line-height:1.2}
+.acts{display:flex}.acts .btn{flex:1 1 0;padding:0 12px}
+.slab .note{padding:14px var(--g) 16px 28px;font-size:16px}
 
-.stills{background:var(--b)}
-.stills h2{padding:.35em var(--g) .22em;font-size:clamp(56px,11.4vw,200px)}
-.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--k);border-block:12px solid var(--k)}
-.wall button{padding:0;border:0;background:var(--k);cursor:zoom-in;height:clamp(240px,33vw,560px)}.w2{grid-column:span 2}
-.wall img{width:100%;height:100%;object-fit:cover}.wall button:hover{outline:10px solid var(--y);outline-offset:-10px}.wall button:hover img{opacity:.85}
+.snow h2{left:0;top:0;bottom:0;width:23cqh;background:var(--y);color:var(--k);font-size:calc((100cqh - var(--bar))/4.62)}
+.snow h2 span{position:absolute;left:50%;bottom:.1em;transform-origin:0 50%;transform:translateY(50%) rotate(-90deg);bottom:0;margin-bottom:.12em}
+.snow .tag{right:0;bottom:0}
 
-.buy{height:auto;min-height:100svh;display:flex;align-items:flex-end}
-.deal{position:relative;background:var(--b);width:min(640px,100%);margin-top:40svh;padding:30px var(--g) 34px}
-.deal h2{color:var(--y);font-size:clamp(120px,19vw,270px);margin:.02em 0 .1em -.03em}
-.once{font-size:26px;line-height:1.2}.deal ul{padding:0;margin:16px 0 26px;list-style:none;font-weight:400;font-size:19px}
-.deal li{padding:8px 0;border-top:3px solid var(--k)}.deal li:last-child{border-bottom:3px solid var(--k)}
-.deal .btn{width:100%}.deal .note{margin-top:14px;font-weight:400}.free{display:inline-block;padding:14px 0 0}
+.wing h2{left:0;bottom:0;color:var(--y);font-size:29.2cqw;padding-left:.02em}
+.wing .tag{right:0;top:22cqh;background:var(--b)}
 
-footer{background:var(--y);color:var(--k);padding:30px var(--g);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;font-size:16px}
-footer button{margin-left:auto;min-height:48px;padding:0 20px;background:var(--k);color:var(--w);border:0;font:700 16px Fira,Arial;cursor:pointer}
-footer button:focus-visible{outline-color:var(--b)}
+/* Black block, white letters, multiplied: the wave shows through the word. */
+.surf{height:135svh;min-height:760px}
+.surf h2{left:0;bottom:0;background:var(--k);color:var(--w);mix-blend-mode:multiply;font-size:min(54cqw,50cqh);padding:.05em .07em .05em .03em}
+.surf .tag{left:0;top:14cqh;background:var(--y);color:var(--k)}
+
+.foil h2{left:0;right:0;bottom:0;display:flex;font-size:min(23.5cqw,60cqh)}
+.foil h2 span{display:block;padding:.09em .13em .09em .1em}
+.foil h2 span:first-child{background:var(--b)}
+.foil h2 span:last-child{background:var(--y);color:var(--k);flex:1}
+.foil .tag{right:0;top:calc(var(--bar) + 4cqh)}
+
+.stills{background:var(--b);overflow:hidden}
+.stills h2{font-size:20.2vw;padding:.09em 0 .09em .04em}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:var(--k);border-block:12px solid var(--k)}
+.wall button{padding:0;border:0;background:var(--k);cursor:zoom-in;height:clamp(300px,44vw,860px)}
+.wall .full{grid-column:1/-1;height:min(56.25vw,100svh)}.tall{grid-column:span 2}.wide{grid-column:span 3}
+.wall img{width:100%;height:100%;object-fit:cover}
+.wall button:hover,.wall button:focus-visible{outline:12px solid var(--y);outline-offset:-12px}
+
+.buy{height:auto;min-height:100svh;container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-end;padding-top:62svh}
+.buy .film{height:62svh}
+.deal{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch}
+.shot .deal h2{position:static;display:flex;align-items:center;background:var(--y);color:var(--k);font-size:25cqw;padding:0 .1em 0 .06em}
+.terms{background:var(--b);padding:30px var(--g) 26px}
+.once{font-size:clamp(24px,2.2vw,34px);line-height:1.15}.deal ul{padding:0;margin:16px 0 24px;list-style:none;font-size:19px}
+.deal li{padding:9px 0;border-top:4px solid var(--k)}.deal li:last-child{border-bottom:4px solid var(--k)}
+.deal .btn{width:100%}.deal .note{margin-top:14px}.free{display:inline-block;padding:14px 0 6px}
+
+footer{background:var(--y);color:var(--k);padding:30px var(--g) 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px 48px;font-size:16px}
+#say{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:22px var(--g);background:var(--y);color:var(--k);border-top:12px solid var(--k);font-size:clamp(19px,2vw,28px);line-height:1.2}#say:empty{display:none}
 dialog{margin:auto;padding:0;border:0;background:var(--k);max-width:96vw}dialog::backdrop{background:var(--b)}dialog img{max-height:82vh}dialog .btn{width:100%}
 
-@media(max-width:700px){
- nav{display:none}header .btn{margin-left:auto}
- .hero h1{top:78px}.slab{left:0;padding-left:20px}.acts .btn{flex:1 1 0;padding:0 10px;font-size:29px}
- .tag{max-width:88vw}
- .wall{grid-template-columns:1fr}.w2{grid-column:auto}.wall button{height:58vw}
- footer button{margin-left:0}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ nav{display:none}#motion{margin-left:auto;padding:0 14px;font-size:16px}
+ .hero h1{inset:auto 0 0;top:var(--bar);font-size:54cqw;pointer-events:none}
+ .hero h1 span{position:absolute;left:0;top:18px}.hero h1 span:last-child{top:auto;left:auto;right:.03em;bottom:calc(var(--slab,0px) + 18px)}
+ .slab{top:auto;bottom:0;width:100%}.slab p{padding:18px var(--g) 16px}.slab .note{padding:11px var(--g) 13px;font-size:15px}
+ .big{min-height:70px;font-size:34px}
+ .snow{--at:41%}.snow h2{width:19cqh}
+ .snow .tag{left:19cqh;max-width:none}
+ .wing .tag{top:calc(var(--bar) + 24px)}
+ .surf{height:112svh}
+ .foil h2{display:block;font-size:38cqw}.foil h2 span{width:max-content}.foil h2 span:last-child{margin-left:auto}
+ .tag{padding:18px var(--g)}
+ .wall{grid-template-columns:1fr}.wall button,.wall .full{grid-column:auto;height:78vw}.wall .tall{height:118vw}
+ .deal{grid-template-columns:1fr}.shot .deal h2{font-size:44cqw;padding:.16em 0 .16em .06em}
+ .buy{padding-top:50svh}.buy .film{height:50svh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+ :root{--bar:48px}header .btn{min-height:0}.shot{min-height:330px}.surf{min-height:440px}
+ .hero h1{font-size:min(29.6cqw,58cqh)}.slab{width:auto}.slab p{padding:10px 20px;font-size:18px}.slab .note{padding:7px 20px 9px;font-size:15px}
+ .big{min-height:52px;font-size:28px}.tag{padding:14px 20px;font-size:17px}
+}
+@media(max-width:360px){.logo{font-size:26px;padding-right:0}header .btn{padding:0 14px;font-size:22px}}
+
+/* Blocks slam in from the side as their shot scrolls up. Only position moves, never brightness. */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .shot:not(.hero){view-timeline:--s block}
+ .shot:not(.hero) .tag,.wing h2,.foil h2 span,.terms{animation:in linear both;animation-timeline:--s;animation-range:entry 35% entry 95%}
+ .snow .tag,.wing .tag,.foil .tag,.terms{--x:100%}
+ @keyframes in{from{translate:var(--x,-100%) 0}}
+}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}.film video{transition:none}}

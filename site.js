@@ -1,31 +1,43 @@
 {
 const $$ = q => [...document.querySelectorAll(q)];
 const vids = $$('video[data-clip]');
-let off = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+let off = calm.matches;
 const seen = new Set();
 // A clip loads only when it is near the screen and plays only while it is on it.
 const load = v => { if (!v.src) v.src = `video/${v.dataset.clip}.mp4`; };
+// The still stays up until the clip has really drawn a frame, so there is never a blank in between.
+const reveal = v => { const show = () => v.classList.add('live'); v.requestVideoFrameCallback ? v.requestVideoFrameCallback(show) : v.addEventListener('timeupdate', show, { once: true }); };
 const sync = v => { if (!off && seen.has(v)) { load(v); v.play().catch(() => {}); } else v.pause(); };
-const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !off) load(e.target); }), { rootMargin: '60%' });
-const on = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); sync(e.target); }), { threshold: .15 });
+vids.forEach(reveal);
+const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !off) { load(e.target); e.target.preload = 'auto'; } }), { rootMargin: '60%' });
+const on = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); sync(e.target); }), { threshold: .05 });
 vids.forEach(v => { near.observe(v); on.observe(v); });
-// The hero is on screen at load, so it starts without waiting for an observer.
-if (scrollY < innerHeight / 2) { seen.add(vids[0]); sync(vids[0]); }
 const m = document.getElementById('motion');
-const label = () => { m.textContent = off ? 'Play video' : 'Pause all video'; m.setAttribute('aria-pressed', off); };
-m.onclick = () => { off = !off; label(); vids.forEach(sync); }; label();
+const set = o => { off = o; m.textContent = off ? 'Play video' : 'Pause video'; vids.forEach(sync); };
+m.onclick = () => set(!off); set(off);
+calm.addEventListener('change', e => set(e.matches));
+
+// On phones the hero word sits right above the blue slab, whatever height the slab wraps to.
+const slab = document.querySelector('.slab');
+new ResizeObserver(() => slab.parentElement.style.setProperty('--slab', slab.offsetHeight + 'px')).observe(slab);
 
 const z = document.getElementById('zoom');
 $$('.wall button').forEach(b => b.onclick = () => { const i = b.firstElementChild, t = z.querySelector('img'); t.src = i.src; t.alt = i.alt; z.showModal(); });
 z.onclick = e => { if (e.target.tagName !== 'IMG') z.close(); };
 
-// Launch switches live in config.json. Until they are set, the buttons say so instead of leading nowhere.
+// Launch switches live in config.json. Both count as off until it says otherwise, and the buttons say so instead of leading nowhere.
+let play = false, link = '', timer;
+const say = t => { const s = document.getElementById('say'); s.textContent = t; clearTimeout(timer); timer = setTimeout(() => s.textContent = '', 6000); };
+$$('[data-play]').forEach(a => a.addEventListener('click', e => { if (!play) { e.preventDefault(); say('Test play opens soon. The browser build is still being made.'); } }));
+$$('.deal [data-buy]').forEach(a => a.addEventListener('click', e => { if (!link) { e.preventDefault(); say('Not on sale yet. The full game is still being finished.'); } }));
 fetch('config.json').then(r => r.json()).then(c => {
   $$('[data-price]').forEach(e => e.textContent = c.price);
-  const link = /^https:\/\/buy\.stripe\.com\//.test(c.stripe_payment_link) && c.stripe_payment_link;
-  $$('[data-buy]').forEach(a => { if (link) a.href = link; });
-  const say = (q, t) => document.querySelector(q).textContent = t;
-  if (!link) $$('.deal [data-buy]').forEach(a => a.onclick = e => { e.preventDefault(); say('[data-buynote]', 'Not on sale yet. The full game is still being finished.'); });
-  if (!c.play_ready) $$('[data-play]').forEach(a => a.onclick = e => { e.preventDefault(); scrollTo(0, 0); say('[data-status]', 'Test play opens soon. The browser build is still being made.'); });
+  play = c.play_ready === true;
+  link = /^https:\/\/buy\.stripe\.com\//.test(c.stripe_payment_link) ? c.stripe_payment_link : '';
+  if (link) { $$('[data-buy]').forEach(a => a.href = link); document.querySelector('[data-buynote]').hidden = true; }
+  const s = document.querySelector('[data-status]');
+  s.textContent = play && link ? '' : play ? 'Still in development. Not on sale yet.' : link ? 'Still in development. Test play is not open yet.' : s.textContent;
+  s.hidden = !s.textContent;
 }).catch(() => {});
 }
