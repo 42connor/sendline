@@ -3,5 +3,6 @@
   "stripe_payment_link": "",
   "price": "FREE",
   "free_download": "https://github.com/42connor/sendline-download/releases/latest",
-  "free_note": "Free until 31 December 2026. Early version for Windows 10 and 11: download the zip, unzip it, double-click play.bat."
+  "free_note": "Free until 31 December 2026. Early version for Windows 10 and 11: download the zip, unzip it, double-click play.bat.",
+  "other_pay": []
 }

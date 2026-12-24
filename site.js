@@ -43,8 +43,14 @@ fetch('config.json').then(r => r.json()).then(c => {
   link = /^https:\/\/buy\.stripe\.com\//.test(c.stripe_payment_link) ? c.stripe_payment_link : free;
   if (link) { $$('[data-buy]').forEach(a => a.href = link); document.querySelector('[data-buynote]').hidden = true; }
   if (free && link === free) { $$('[data-buy]').forEach(a => a.textContent = 'Download free'); const n = document.querySelector('[data-buynote]'); n.textContent = c.free_note || ''; n.hidden = !n.textContent; }
+  // The wording follows the switches: data-open lines show while the game is sold, data-free while it is a free download, data-closed while it is neither.
+  const state = !link ? 'closed' : link === free ? 'free' : 'open';
+  ['open', 'free', 'closed'].forEach(k => $$('[data-' + k + ']').forEach(e => e.hidden = k !== state));
+  // Other ways to pay: config.json "other_pay": [{ "label": "PayPal", "url": "https://..." }, { "label": "Bitcoin", "address": "..." }]. Empty or missing shows nothing.
+  const box = document.querySelector('[data-otherpay]'), ways = (Array.isArray(c.other_pay) ? c.other_pay : []).filter(w => w && w.label && (/^https:\/\//.test(w.url || '') || w.address));
+  if (box && ways.length) { box.querySelector('ul').replaceChildren(...ways.map(w => { const li = document.createElement('li'); li.append(w.label + ': '); if (w.url) { const l = document.createElement('a'); l.href = w.url; l.rel = 'noopener'; l.textContent = new URL(w.url).host; li.append(l); } else { const k = document.createElement('code'); k.textContent = w.address; li.append(k); } return li; })); box.hidden = false; }
   const s = document.querySelector('[data-status]');
-  s.textContent = play && link ? '' : play ? 'Still in development. Not on sale yet.' : link ? 'Still in development. Test play is not open yet.' : s.textContent;
+  s.textContent = play && link ? '' : play ? 'Still in development. Not on sale yet.' : link === free && free ? 'Early version for Windows 10 and 11, free until 31 December 2026. Test play is not open yet.' : link ? 'Early version for Windows 10 and 11, on sale now. Test play is not open yet.' : s.textContent;
   s.hidden = !s.textContent;
 }).catch(() => {});
 }
