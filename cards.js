@@ -5,7 +5,7 @@ export const picture = (key, view, small) => `shop/${key}-${view}${small ? '-s' 
 export const open = p => /^https:\/\/buy\.stripe\.com\/\S+$/.test(p.link || '');
 // Every card leads with a different piece of gear, the pack's "lead". A pack whose picture is missing is left out.
 export const cards = (shop, has = () => true) => Object.entries(shop.packs).filter(([key, p]) => has(picture(key, p.lead))).map(([key, p]) => `
-    <li style="--back:${safe(p.back)};--ink:${safe(p.ink)}"><a href="./#looks">
+    <li style="--back:${safe(p.back)};--ink:${safe(p.ink)}"><a href="store.html#${safe(key)}">
       <img src="${picture(safe(key), safe(p.lead))}" width="1200" height="1200" loading="lazy" alt="${safe(p.name)}: ${safe(shop.views.find(v => v.id === p.lead).name.toLowerCase())}">
       <h3>${safe(p.name)}</h3>
       <p class="what">${safe(p.line)}</p>
