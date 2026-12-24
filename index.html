@@ -13,6 +13,7 @@
 <link rel="preload" href="img/poster-hero.webp" as="image" media="(min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" href="img/poster-hero-tall.webp" as="image" media="(max-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.className = 'js'</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -79,9 +80,17 @@
 
 <section class="skins" id="skins">
   <h2 class="wide">Skin packs</h2>
-  <div class="tiles" data-tiles></div>
+  <!-- list.mjs writes this list from shop.json. Do not edit it here. -->
+  <ul class="cards" data-cards>
+    <li style="--back:#07040f;--ink:#ffffff"><a href="store.html#aurora">
+      <img src="shop/aurora-wing.webp" width="1200" height="1200" loading="lazy" alt="AURORA: wingsuit">
+      <h3>AURORA</h3>
+      <p class="what">Black, with contour lines that glow in the dark.</p>
+      <p class="price">US$2.99 <span>Opens soon</span></p>
+    </a></li>
+  </ul>
   <div class="band">
-    <div class="tag"><p>Paint for everything you wear and ride. Looks only, no advantage.</p><p class="note" data-shut>Not on sale yet.</p></div>
+    <div class="tag"><p>Paint for your wingsuit, jet wing, snowboard and outfit. Looks only, no advantage.</p><p class="note" data-shut>Not on sale yet.</p></div>
     <a class="btn blue big" href="store.html">See the packs</a>
   </div>
 </section>
@@ -102,13 +111,13 @@
 </main>
 
 <footer>
-  <p>Every clip and still on this page is captured from the game, which is still in development. The clips play at half speed.</p>
+  <p>Every clip and still on this page is captured from the game, which is still in development. The clips play at half speed. The skin pack pictures are studio shots of the game’s own models and paint.</p>
   <p>Alps terrain and imagery: Federal Office of Topography swisstopo.</p>
   <p class="links"><a href="store.html">Skin packs</a><a href="legal.html#refunds">Refunds</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a></p>
 </footer>
 <p id="say" role="status"></p>
 <dialog id="zoom" aria-label="Full size still"><img alt=""><button class="btn yellow" autofocus>Close</button></dialog>
 <script src="site.js"></script>
-<script src="store.js"></script>
+<script type="module" src="store.js"></script>
 </body>
 </html>

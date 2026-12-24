@@ -74,29 +74,58 @@ dialog{margin:auto;padding:0;border:0;background:var(--k);max-width:96vw}dialog:
 
 /* Skin packs: the front page section, store.html, unlock.html and legal.html. store.js draws the packs from shop.json. */
 .wide{background:var(--y);color:var(--k);font-size:calc((100vw - 2*var(--g))/4.1);padding:.2em 0 .2em calc(var(--g) - .02em);overflow:hidden}
-.wide.codes{font-size:calc((100vw - 2*var(--g))/7)}
 .skins .band,.intro{position:static;display:grid;grid-template-columns:1fr 1fr}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-block:12px}
-.tile{position:relative;aspect-ratio:3/4;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none}
-.name{position:relative;background:var(--k);padding:.5em .6em;font:400 clamp(24px,2.6vw,44px)/.7 Send,Impact,sans-serif;text-transform:uppercase;white-space:nowrap}
-.tile:hover .name,.tile:focus-visible .name{background:var(--w);color:var(--k)}.tile:focus-visible{outline:12px solid var(--w);outline-offset:-12px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;list-style:none;background:var(--k);border-block:12px solid var(--k)}
 .three>*{background:var(--b);padding:var(--g)}
 .three h2,.three h3{font:400 clamp(34px,3.6vw,64px)/.7 Send,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;margin-bottom:.6em}
 .three p{font-size:clamp(17px,1.45vw,24px);line-height:1.3;max-width:30em}.three p+p{margin-top:.8em}
-.pack{border-bottom:12px solid var(--k);scroll-margin-top:0}
-.pack h2{background:var(--y);color:var(--k)}
-/* Until a real picture of a pack exists, its plain colour stands in, shorter than a picture and labelled. */
-.soon{height:52svh;min-height:420px}.plate{position:absolute;left:var(--g);top:var(--g);background:var(--k);padding:12px 16px}
-.kit{display:grid;grid-template-columns:1fr 1fr}
-.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0;list-style:none;background:var(--k)}
-.gear li{background:var(--b);padding:var(--g) calc(var(--g)*.5) var(--g) var(--g)}
-.gear h3{font:400 clamp(28px,2.4vw,42px)/.7 Send,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;margin-bottom:.6em}.gear p{line-height:1.3}
-.pay{display:flex;flex-direction:column;justify-content:space-between;gap:var(--g);background:var(--y);color:var(--k);padding:calc(var(--g)*1.5) var(--g) var(--g)}
-.cost{font:400 calc((50vw - 2*var(--g))/2.95)/.7 Send,Impact,sans-serif;white-space:nowrap}
-.pay .btn{width:100%}.pay :focus-visible{outline-color:var(--k)}
+/* store.html: the stage. --back and --ink are the pack's two colours; --word and --name are how wide its name is, in ems. */
+.stage{display:none;--back:#fff;--ink:#000}.js .stage{display:flex;flex-direction:column;height:calc(100svh - var(--bar));min-height:600px}
+.tabs{display:flex;flex-wrap:wrap;background:var(--k);gap:4px}
+/* With one pack there is nothing to choose between, so the tabs and the grid step aside. */
+.tabs:has(button:only-child),.js .stage~.all .cards:has(li:only-child),.js .stage~.all:has(li:only-child) h2{display:none}.js .stage~.all:has(li:only-child) .rules{max-width:none}
+.tabs button{flex:1 1 0;min-width:max-content;min-height:60px;padding:0 12px;border:0;background:var(--k);color:var(--w);font:400 clamp(17px,2.1vw,32px)/.7 Send,Impact,sans-serif;white-space:nowrap;cursor:pointer}
+.tabs button:hover{background:var(--b)}.tabs [aria-selected=true]{background:var(--back);color:var(--ink);box-shadow:inset 0 8px var(--y)}
+.show{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--back);color:var(--ink)}
+.look{position:relative;min-height:0}.look img{position:absolute;inset:0;width:100%;height:100%;padding:clamp(14px,2.2vw,36px);object-fit:contain}
+/* The paint's own light: a blurred copy behind the gear, and a slow gleam that only bright paint picks up. */
+.look{isolation:isolate}.look .bloom{filter:blur(34px) saturate(1.6) brightness(1.9);mix-blend-mode:screen;opacity:.75;animation:breathe 8s ease-in-out infinite alternate}
+.look .gleam{filter:contrast(3.4) brightness(1.15);mix-blend-mode:screen;--m:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 100% 0/300% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m);animation:gleam 11s ease-in-out infinite}
+@keyframes breathe{from{opacity:.55}to{opacity:.9}}@keyframes gleam{0%{-webkit-mask-position:100% 0;mask-position:100% 0}65%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
+.still .bloom{animation:none}.still .look .gleam{display:none}
+.info{container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g) var(--g) var(--g) 0}
+.info h1{font-size:clamp(24px,2.1vw,32px);margin-bottom:.9em}
+.info h2{white-space:normal;font-size:min(calc(100cqi/var(--word,3)),34svh);line-height:.8;margin:0 0 clamp(18px,2.6vh,28px) -.02em}
+.info #line{font-size:clamp(19px,1.6vw,26px);line-height:1.25;max-width:20em;text-wrap:balance}
+.price{font-size:clamp(20px,1.7vw,28px);line-height:1}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(18px,3vh,36px);padding-top:clamp(18px,3vh,36px);border-top:6px solid var(--ink)}
+.ask .btn{min-height:68px;padding:0 26px;background:var(--ink);color:var(--back);font-size:32px;white-space:nowrap}.ask a.btn:hover{background:var(--y);color:var(--k)}
+.ask .shut,.ask .shut:hover{background:none;color:var(--ink);border:6px solid var(--ink)}
+.stage :focus-visible{outline:6px solid var(--b);outline-offset:-6px;box-shadow:inset 0 0 0 10px var(--w)}
+.thumbs{display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:4px;padding-top:4px;background:var(--k)}
+.thumbs button{display:flex;flex-direction:column;padding:0;border:0;background:var(--back);color:var(--ink);font:700 15px/1 Fira,Arial,sans-serif;cursor:pointer}
+.thumbs img{width:100%;height:clamp(70px,11vh,110px);padding:8px;object-fit:contain}
+.thumbs span{width:100%;padding:9px 4px;background:var(--k);color:var(--w);white-space:nowrap}.thumbs button:hover span{background:var(--b)}
+.thumbs span{border-top:4px solid var(--k)}.thumbs [aria-pressed=true] span{background:var(--y);color:var(--k)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px calc(2*var(--g));padding:calc(var(--g)*1.1) var(--g)}
+.rules{font-size:clamp(18px,1.6vw,24px);line-height:1.3;max-width:27em}
+/* The grid of packs, on store.html and the front page. */
+.all{background:var(--k)}.all h2{font-size:clamp(48px,6vw,96px)}
+/* Any number of packs fills the width: up to four in a row, or rows of three. */
+.cards{display:flex;flex-wrap:wrap;gap:4px;padding:0;list-style:none;background:var(--k)}
+.cards li{flex:1 1 calc(25% - 4px)}.cards:has(li:nth-child(5)) li{flex-basis:calc(33.3% - 4px)}
+.cards a{display:grid;grid-template-rows:auto auto 1fr auto;height:100%;padding:clamp(14px,1.7vw,28px);background:var(--back);color:var(--ink);text-decoration:none}
+.cards li:only-child a{grid-template:1fr auto auto 1fr/2fr 1fr;align-items:center;column-gap:var(--g)}.cards li:only-child img{grid-row:1/5}.cards li:only-child h3{align-self:end;font-size:clamp(40px,7vw,120px)}.cards li:only-child .price{align-self:start}
+.cards img{width:100%;height:auto;aspect-ratio:1;max-height:62svh;object-fit:contain}
+.cards h3{margin:1em 0 .55em;font:400 clamp(24px,2.75vw,46px)/.7 Send,Impact,sans-serif;white-space:nowrap}
+.cards .what{font-weight:400;line-height:1.3}.cards .price{display:flex;flex-wrap:wrap;justify-content:space-between;align-self:end;gap:6px 16px;margin-top:20px;padding-top:16px;border-top:4px solid var(--ink);font-size:18px}
+/* The stage already says when a pack opens, so the grid says it only where there is no stage. */
+.js .cards .price span{display:none}
+.cards a:hover h3{text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.14em}.cards a:focus-visible{outline:8px solid var(--b);outline-offset:-8px;box-shadow:inset 0 0 0 12px var(--w)}
+.steps{display:grid;grid-template-columns:1fr 3fr;gap:var(--g);padding:calc(var(--g)*1.3) var(--g);background:var(--b);border-top:12px solid var(--k)}
+.steps h2{font-size:clamp(34px,3.4vw,54px);line-height:.85;white-space:normal}
+.steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);padding:0;list-style:none;font-weight:400;line-height:1.35}.steps b{display:block;margin-bottom:4px;font-size:21px}
 .shut,.shut:hover{background:var(--k);color:var(--w);cursor:default}.shut:active{transform:none}
-.lost{padding:var(--g)}
 header>.btn{margin-left:auto}nav+.btn,#motion+.btn{margin-left:0}
 /* legal.html */
 .text{padding:var(--g);font-weight:400}.text>*{max-width:42em}.text h3,.sub{font:700 clamp(22px,1.9vw,30px)/1.2 Fira,Arial,sans-serif;text-transform:none;white-space:normal;margin:1.6em 0 .5em}
@@ -122,18 +151,19 @@ header>.btn{margin-left:auto}nav+.btn,#motion+.btn{margin-left:0}
  .hero .band{grid-template-columns:1fr 1fr}.hero .tag{grid-column:1/-1}
  .big{min-height:72px;font-size:34px}
  .wall,.deal,footer{grid-template-columns:1fr}
- .skins .band,.intro,.three,.kit{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}
+ .skins .band,.intro,.three,.steps,.steps ol{grid-template-columns:1fr}.cards li,.cards:has(li:nth-child(5)) li{flex-basis:calc(50% - 4px)}.cards li:only-child a{display:block}
+ .js .stage{height:auto;min-height:0}.show{display:block}.look{height:min(43svh,86vw)}.look img{padding:14px var(--g)}
+ .top{display:block;padding-block:26px}.rules{margin-top:18px}.info h1{margin-bottom:.7em}
+ .info{display:block;padding:0 var(--g) 18px}.info h2{white-space:nowrap;font-size:min(calc(100cqi/var(--name,5)),15svh);line-height:.7;margin-bottom:22px}
+ .info #line{font-size:18px}.ask{margin-top:16px;padding-top:16px}.ask .btn{min-height:60px;font-size:28px}
+ .tabs button{min-height:52px}.thumbs{grid-template-columns:repeat(4,1fr)}.thumbs img{height:19vw;max-height:120px}.thumbs span{font-size:13px}
  header>.btn{margin-left:auto}#motion+.btn{margin-left:0}.intro .tag+.tag{padding-top:0}
- /* --long is the longest pack name, in letters, so every pack name is the same size and fits. */
- .pack .band h2{--f:calc((100cqw - 2*var(--g))/var(--long)/.44)}
- .cost{font-size:calc((100vw - 2*var(--g))/2.95)}
  .deal h2{font-size:calc((100vw - 2*var(--g))/2.36);padding-block:calc(var(--g) + .12em)}
 }
 @media(max-width:600px) and (max-aspect-ratio:12/25){
  .hero h1{font-size:calc((100cqw - 2*var(--g))/1.84)}
  .hero h1 span{display:block}.hero h1 span:last-child{font-size:1.222em;margin-top:.1em}
 }
-@media(max-width:1200px) and (min-aspect-ratio:1/1),(max-width:560px){.gear{grid-template-columns:1fr 1fr}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){
  :root{--bar:48px}header .btn{min-height:0}.shot{min-height:300px}
  .tag{padding-block:10px;font-size:15px;gap:4px}.hero .tag{font-size:16px}.hero .note{font-size:14px}.big{min-height:52px;font-size:28px}
@@ -142,4 +172,4 @@ header>.btn{margin-left:auto}nav+.btn,#motion+.btn{margin-left:0}
  .surf .film>*,.surf .film img{object-position:50% 72%}
 }
 @media(max-width:360px){.big{font-size:28px}.logo{font-size:26px;padding-right:0}header .btn{padding:0 14px;font-size:22px}}
-@media(prefers-reduced-motion:reduce){.btn:active{transform:none}.film video{transition:none}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}.film video{transition:none}.look .bloom{animation:none}.look .gleam{display:none}}
