@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SENDLINE</title>
+<meta name="description" content="Snowboard, wingsuit, surf and hydrofoil across four open worlds. Test play in the browser, or own the full game for $2.99.">
+<meta property="og:title" content="SENDLINE"><meta property="og:description" content="Snowboard, wingsuit, surf, hydrofoil. Four open worlds."><meta property="og:image" content="https://42connor.github.io/sendline/img/snowboard.webp">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/Sendline-BoldOblique.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="logo" href="#top">SENDLINE</a>
+  <nav><a href="#ride">Ride</a><a href="#stills">Stills</a><a href="#buy">Buy</a></nav>
+  <a class="btn yellow" data-play href="play/">Test play</a>
+</header>
+
+<main id="main">
+<section class="shot hero" id="top">
+  <video data-clip="hero" poster="img/poster-hero.webp" muted loop playsinline preload="metadata"></video>
+  <h1>SENDLINE</h1>
+  <div class="slab">
+    <p>Snowboard, wingsuit, surf and hydrofoil across four open worlds.</p>
+    <div class="acts"><a class="btn yellow big" data-play href="play/">Test play</a><a class="btn blue big" data-buy href="#buy">Buy <span data-price>$2.99</span></a></div>
+    <p class="note" data-status role="status"></p>
+  </div>
+</section>
+
+<section class="shot" id="ride">
+  <video data-clip="snowboard" poster="img/poster-snowboard.webp" muted loop playsinline preload="none"></video>
+  <h2>Snowboard</h2>
+  <p class="tag">Real terrain from Lauterbrunnen, Switzerland. Carve it, spin off it, then jump off a cliff and open the wingsuit.</p>
+</section>
+
+<section class="shot r">
+  <video data-clip="wingsuit" poster="img/poster-wingsuit.webp" muted loop playsinline preload="none"></video>
+  <h2>Wingsuit</h2>
+  <p class="tag">Dive at the pyramids of Giza. The closer you fly to the ground, the more you score.</p>
+</section>
+
+<section class="shot">
+  <video data-clip="surf" poster="img/poster-surf.webp" muted loop playsinline preload="none"></video>
+  <h2>Surf</h2>
+  <p class="tag">The wave throws over your head. Stay in the barrel as long as you dare.</p>
+</section>
+
+<section class="shot r">
+  <video data-clip="foil" poster="img/poster-foil.webp" muted loop playsinline preload="none"></video>
+  <h2>Hydrofoil</h2>
+  <p class="tag">Pump up off the water and fly on one thin wing, all the way round the island.</p>
+</section>
+
+<section class="stills" id="stills">
+  <h2>Shot in game</h2>
+  <div class="wall">
+    <button class="w2"><img src="img/arctic.webp" alt="Snowboarder dropping toward an Arctic fjord with the live speed and timer display" loading="lazy" width="1280" height="720"></button>
+    <button><img src="img/island.webp" alt="Tropical island with a reef lagoon" loading="lazy" width="1280" height="720"></button>
+    <button><img src="img/surf.webp" alt="Surfer turning on an open wave face" loading="lazy" width="1280" height="580"></button>
+    <button class="w2"><img src="img/barrel.webp" alt="View out from inside a breaking wave" loading="lazy" width="1280" height="720"></button>
+  </div>
+</section>
+
+<section class="shot buy" id="buy">
+  <video data-clip="arctic" poster="img/poster-arctic.webp" muted loop playsinline preload="none"></video>
+  <div class="deal">
+    <h2><span data-price>$2.99</span></h2>
+    <p class="once">Pay once. No ads. Yours.</p>
+    <ul><li>All four worlds, every course</li><li>Free roam, secrets and every unlock</li><li>Windows download</li></ul>
+    <a class="btn yellow big" data-buy href="#buy">Buy the full game</a>
+    <p class="note" data-buynote role="status"></p>
+    <a class="free" data-play href="play/">Or test play it in your browser first</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Everything on this page is captured from the game, which is still in development.</p>
+  <p>Alps terrain and imagery: Federal Office of Topography swisstopo.</p>
+  <button id="motion" aria-pressed="false">Pause all video</button>
+</footer>
+<dialog id="zoom" aria-label="Full size still"><img alt=""><button class="btn yellow" autofocus>Close</button></dialog>
+<script src="site.js"></script>
+</body>
+</html>
