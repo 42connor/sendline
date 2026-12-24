@@ -39,8 +39,10 @@ price('$2.99');
 fetch('config.json').then(r => r.json()).then(c => {
   price(c.price);
   play = c.play_ready === true;
-  link = /^https:\/\/buy\.stripe\.com\//.test(c.stripe_payment_link) ? c.stripe_payment_link : '';
+  const free = String(c.free_download || '').indexOf('https://github.com/42connor/sendline-download/') === 0 ? c.free_download : '';
+  link = /^https:\/\/buy\.stripe\.com\//.test(c.stripe_payment_link) ? c.stripe_payment_link : free;
   if (link) { $$('[data-buy]').forEach(a => a.href = link); document.querySelector('[data-buynote]').hidden = true; }
+  if (free && link === free) { $$('[data-buy]').forEach(a => a.textContent = 'Download free'); const n = document.querySelector('[data-buynote]'); n.textContent = c.free_note || ''; n.hidden = !n.textContent; }
   const s = document.querySelector('[data-status]');
   s.textContent = play && link ? '' : play ? 'Still in development. Not on sale yet.' : link ? 'Still in development. Test play is not open yet.' : s.textContent;
   s.hidden = !s.textContent;
